@@ -1,0 +1,3856 @@
+{
+  "schema_version": "1.1.0",
+  "catalog_version": "1.1",
+  "currency": "PEN",
+  "locale": "es-PE",
+  "source": "Siete imágenes de la carta y validación gastronómica del responsable de Jirka en conversación. Precios según carta entregada; confirmar vigencia antes de publicación. Descripciones son redacción editorial breve. No se incluyen fórmulas de salsas.",
+  "status": "seed_pendiente_publicacion",
+  "policies": {
+    "unknown": "null o lista vacía no significa ausencia; no inferir restricciones",
+    "availability": "null = pendiente; true = disponible; false = no disponible; is_published=false inicialmente",
+    "diet": "solo preparación base, no incluye salsas de mesa; no prometer seguridad ni adecuación estricta",
+    "raw_or_seared_protein": "contains_raw = proteína cruda confirmada; surface_seared = sellada/flameada exterior, no equivale a cocción completa; cooked_confirmed = proteína cocida confirmada, no certificación del plato completo; null = no determinado",
+    "derived": "inferred_flavors/inferred_textures y style/discovery_tags son etiquetas editoriales para ranking, no afirmaciones verificadas; no usar para garantías",
+    "course": "clasificación de navegación: salado, entrada o postre; no implica tamaño",
+    "shareable": "true confirmado, null no confirmado; makis de 10 piezas son candidatos a degustación, no compartir confirmado",
+    "media": "null o [] hasta cargar activos auténticos; no generar fotografías ficticias para producción"
+  },
+  "categories": [
+    {
+      "id": "makis",
+      "name": "Makis",
+      "display_name": "Makis",
+      "sort_order": 1,
+      "common": {
+        "pieces": 10,
+        "table_sauces": [
+          "salsa de maracuyá",
+          "salsa acevichada",
+          "salsa de anguila"
+        ],
+        "note": "Arroz y alga nori en todos. Salsas de mesa no equivalen a ingredientes incorporados."
+      }
+    },
+    {
+      "id": "autor",
+      "name": "Platos de autor",
+      "display_name": "Platos de autor",
+      "sort_order": 2,
+      "common": {}
+    },
+    {
+      "id": "ramen",
+      "name": "Ramen",
+      "display_name": "Ramen · Pastas",
+      "sort_order": 3,
+      "common": {
+        "note": "Misma porción en las cuatro variantes. Ninguno es picante."
+      }
+    },
+    {
+      "id": "oshokuji",
+      "name": "Oshokuji",
+      "display_name": "Oshokuji · Platos de fondo",
+      "sort_order": 4,
+      "common": {
+        "note": "Todos individuales."
+      }
+    },
+    {
+      "id": "teba",
+      "name": "Teba",
+      "display_name": "Teba · Alitas",
+      "sort_order": 5,
+      "common": {
+        "note": "Alitas: seis piezas (tres alitas), parrilla, papas fritas nativas. Muslitos: verificar cantidad."
+      }
+    },
+    {
+      "id": "poke",
+      "name": "Pokebowls",
+      "display_name": "Pokebowls",
+      "sort_order": 6,
+      "common": {
+        "note": "Individuales del mismo tamaño. Base de arroz salvo Veggie Poke y Poke Jirka; Huascarán incluye quinua según carta."
+      }
+    },
+    {
+      "id": "yakimeshi",
+      "name": "Yakimeshi",
+      "display_name": "Yakimeshi · Arroz salteado",
+      "sort_order": 7,
+      "common": {
+        "note": "Individuales del mismo tamaño; ninguno picante."
+      }
+    },
+    {
+      "id": "nigiris",
+      "name": "Nigiris",
+      "display_name": "Nigiris",
+      "sort_order": 8,
+      "common": {
+        "pieces": 2,
+        "table_sauces": [
+          "salsa de soja"
+        ],
+        "note": "Todos contienen arroz y wasabi."
+      }
+    },
+    {
+      "id": "sashimi",
+      "name": "Sashimi",
+      "display_name": "Sashimi",
+      "sort_order": 9,
+      "common": {
+        "pieces": 6,
+        "table_sauces": [
+          "salsa de soja"
+        ],
+        "note": "Sin arroz. Zanahoria y kiuri. Wasabi por separado a solicitud."
+      }
+    },
+    {
+      "id": "age-mono",
+      "name": "Age Mono",
+      "display_name": "Age Mono · Fritos",
+      "sort_order": 10,
+      "common": {
+        "table_sauces": [
+          "salsa acevichada",
+          "salsa de maracuyá",
+          "salsa de anguila"
+        ],
+        "note": "Mismo rebozado; sin picante en preparación base. Entradas y para compartir."
+      }
+    },
+    {
+      "id": "postres",
+      "name": "Postres",
+      "display_name": "Postres",
+      "sort_order": 11,
+      "common": {
+        "note": "Individuales y aptos para compartir; helados de temporada cuando indicado."
+      }
+    },
+    {
+      "id": "peru-ryori",
+      "name": "Perú Ryōri",
+      "display_name": "Perú Ryōri · Cocina peruana",
+      "sort_order": 12,
+      "common": {
+        "note": "Todos individuales."
+      }
+    }
+  ],
+  "dishes": [
+    {
+      "id": "maki-acevichado",
+      "category_id": "makis",
+      "name": "Maki Acevichado",
+      "price_pen": 29,
+      "description": "Langostino crocante y palta, con corvina y salsa acevichada.",
+      "ingredients": [
+        "langostino",
+        "palta",
+        "corvina",
+        "salsa acevichada",
+        "culantro",
+        "ají limo",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": "suave",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [
+          "citrico"
+        ],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Estado de cocción de la cobertura de corvina no confirmado específicamente."
+    },
+    {
+      "id": "maki-furay",
+      "category_id": "makis",
+      "name": "Maki Furay",
+      "price_pen": 31,
+      "description": "Atún, palta y queso crema en un roll empanizado y frito.",
+      "ingredients": [
+        "atún",
+        "palta",
+        "queso crema",
+        "panko",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "atun"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "panko",
+          "frito"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante",
+          "cremoso"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Roll completo frito; no se ha confirmado la cocción interior del atún."
+    },
+    {
+      "id": "california-roll",
+      "category_id": "makis",
+      "name": "California Roll",
+      "price_pen": 32,
+      "description": "Langostino crocante, palta y queso crema con ajonjolí tostado.",
+      "ingredients": [
+        "langostino",
+        "palta",
+        "queso crema",
+        "ajonjolí",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante",
+          "cremoso"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "red-maki",
+      "category_id": "makis",
+      "name": "Red Maki",
+      "price_pen": 29,
+      "description": "Langostino crocante y palta, con salmón flameado en salsa spicy.",
+      "ingredients": [
+        "langostino",
+        "palta",
+        "salmón",
+        "salsa spicy",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": "medio",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay",
+          "flameado"
+        ],
+        "raw_or_seared_protein": "surface_seared",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "flameado"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "itamae-roll",
+      "category_id": "makis",
+      "name": "Itamae Roll",
+      "price_pen": 35,
+      "description": "Queso crema, cangrejo y langostino crocante, cubiertos de salmón y palta.",
+      "ingredients": [
+        "queso crema",
+        "cangrejo",
+        "langostino",
+        "salmón",
+        "palta",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "cangrejo",
+          "langostino",
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante",
+          "cremoso"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "golden-maki",
+      "category_id": "makis",
+      "name": "Golden Maki",
+      "price_pen": 31,
+      "description": "Atún, corvina y palta con mango y salsa de maracuyá.",
+      "ingredients": [
+        "atún",
+        "corvina",
+        "palta",
+        "mango",
+        "salsa de maracuyá",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "atun",
+          "corvina"
+        ],
+        "flavors": [
+          "dulce"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "frutal"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Corvina: cocción no especificada; el atún normalmente es crudo."
+    },
+    {
+      "id": "maki-doble-tuna",
+      "category_id": "makis",
+      "name": "Maki Doble Tuna",
+      "price_pen": 33,
+      "description": "Atún, palta y langostino crocante, con atún flameado en salsa thai.",
+      "ingredients": [
+        "atún",
+        "palta",
+        "langostino",
+        "salsa thai",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "atun",
+          "langostino"
+        ],
+        "flavors": [
+          "salado"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay",
+          "flameado"
+        ],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "flameado"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "chicken-maki",
+      "category_id": "makis",
+      "name": "Chicken Maki",
+      "price_pen": 31,
+      "description": "Pollo crocante, queso crema y kiuri, cubiertos de palta.",
+      "ingredients": [
+        "pollo",
+        "queso crema",
+        "kiuri",
+        "palta",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante",
+          "cremoso"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "dream-maki",
+      "category_id": "makis",
+      "name": "Dream Maki",
+      "price_pen": 35,
+      "description": "Salmón, palta y pulpa de cangrejo envueltos en nori.",
+      "ingredients": [
+        "salmón",
+        "palta",
+        "cangrejo",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon",
+          "cangrejo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "veggie-maki",
+      "category_id": "makis",
+      "name": "Veggie Maki",
+      "price_pen": 27,
+      "description": "Zanahoria, zucchini crocante, kiuri y palta en nori.",
+      "ingredients": [
+        "zanahoria",
+        "zucchini",
+        "kiuri",
+        "palta",
+        "panko",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "panko"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": "vegano_base",
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Preparación base confirmada vegana; no extender a salsas de mesa."
+    },
+    {
+      "id": "ebi-kani",
+      "category_id": "makis",
+      "name": "Ebi Kani",
+      "price_pen": 35,
+      "description": "Langostino crocante, cangrejo y palta con atún flameado en salsa thai.",
+      "ingredients": [
+        "langostino",
+        "cangrejo",
+        "palta",
+        "atún",
+        "salsa thai",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "cangrejo",
+          "atun"
+        ],
+        "flavors": [
+          "salado"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay",
+          "flameado"
+        ],
+        "raw_or_seared_protein": "surface_seared",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "flameado"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "tako-maki",
+      "category_id": "makis",
+      "name": "Tako Maki",
+      "price_pen": 36,
+      "description": "Palta, langostino crocante y salmón, con pulpo y salsa thai flameada.",
+      "ingredients": [
+        "palta",
+        "langostino",
+        "salmón",
+        "pulpo",
+        "salsa thai",
+        "arroz",
+        "alga nori"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "salmon",
+          "pulpo"
+        ],
+        "flavors": [
+          "salado"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay",
+          "flameado"
+        ],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "flameado"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "ceviche-jirka",
+      "category_id": "autor",
+      "name": "Ceviche Jirka",
+      "price_pen": 59,
+      "description": "Tres pescados en salsa de ají amarillo, con cushuro y camote en dos texturas.",
+      "ingredients": [
+        "atún",
+        "corvina",
+        "salmón",
+        "salsa de ají amarillo",
+        "cushuro",
+        "camote sancochado",
+        "camote crocante"
+      ],
+      "attributes": {
+        "proteins": [
+          "atun",
+          "corvina",
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": "medio",
+        "textures": [
+          "crocante"
+        ],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "autor",
+          "regional"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "autor"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Confirmar estado de cocción si se desea usar como filtro; pescado blanco registrado como corvina según validación de la carta."
+    },
+    {
+      "id": "piqueo-de-fronteras",
+      "category_id": "autor",
+      "name": "Piqueo de Fronteras",
+      "price_pen": 45,
+      "description": "Pejerrey frito, cushuro, choclo y camote con una salsa de la casa; ideal para dos.",
+      "ingredients": [
+        "pejerrey",
+        "cushuro",
+        "choclo",
+        "camote",
+        "leche de tigre"
+      ],
+      "attributes": {
+        "proteins": [
+          "pejerrey"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [
+          "crocante"
+        ],
+        "temperature": "caliente",
+        "methods": [
+          "frito"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "dos",
+        "pieces": null,
+        "shareable": true,
+        "course": "salado",
+        "discovery_tags": [
+          "autor",
+          "regional"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "autor"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "sashimi-3000",
+      "category_id": "autor",
+      "name": "Sashimi 3.000",
+      "price_pen": 45,
+      "description": "Salmón y palta flameados con cushuro, camote y salsa nikkei.",
+      "ingredients": [
+        "salmón",
+        "palta",
+        "camote sancochado",
+        "cushuro",
+        "salsa nikkei"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon"
+        ],
+        "flavors": [
+          "salado"
+        ],
+        "spice_level": "suave",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "flameado"
+        ],
+        "raw_or_seared_protein": "surface_seared",
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "autor",
+          "regional",
+          "flameado"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": true,
+        "has_wasabi": null,
+        "style": "autor"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Cantidad aproximada: 10 piezas pequeñas."
+    },
+    {
+      "id": "miso-ramen",
+      "category_id": "ramen",
+      "name": "Miso Ramen",
+      "price_pen": 47,
+      "description": "Pasta ramen, cerdo, verduras y huevo en un caldo de miso de sabor umami.",
+      "ingredients": [
+        "pasta ramen",
+        "miso",
+        "concentrado de carne",
+        "cerdo",
+        "kamaboko",
+        "verduras",
+        "huevo",
+        "nori",
+        "wakame"
+      ],
+      "attributes": {
+        "proteins": [
+          "cerdo",
+          "carne_no_especificada"
+        ],
+        "flavors": [
+          "salado",
+          "umami"
+        ],
+        "spice_level": "ninguno",
+        "textures": [
+          "consistente"
+        ],
+        "temperature": "caliente",
+        "methods": [
+          "caldo"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Especie del concentrado de carne no especificada."
+    },
+    {
+      "id": "shoyu-ramen",
+      "category_id": "ramen",
+      "name": "Shoyu Ramen",
+      "price_pen": 45,
+      "description": "Ramen con cerdo, verduras y huevo en un fondo de carnes y soja.",
+      "ingredients": [
+        "pasta ramen",
+        "fondo de res y cerdo",
+        "soja",
+        "cerdo",
+        "kamaboko",
+        "verduras",
+        "huevo",
+        "nori",
+        "wakame"
+      ],
+      "attributes": {
+        "proteins": [
+          "res",
+          "cerdo"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": "caliente",
+        "methods": [
+          "caldo"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [
+          "salado",
+          "umami"
+        ],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "tori-shoyu-ramen",
+      "category_id": "ramen",
+      "name": "Tori Shoyu Ramen",
+      "price_pen": 39,
+      "description": "Ramen de pollo con verduras y huevo, de sabor más ligero.",
+      "ingredients": [
+        "pasta ramen",
+        "fondo de ave",
+        "pollo",
+        "kamaboko",
+        "verduras",
+        "huevo",
+        "nori",
+        "cebollina"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [
+          "ligero"
+        ],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": "caliente",
+        "methods": [
+          "caldo"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "veggie-ramen",
+      "category_id": "ramen",
+      "name": "Veggie Ramen",
+      "price_pen": 33,
+      "description": "Ramen de caldo vegetal con tofu, verduras, shiitake y huevo.",
+      "ingredients": [
+        "pasta ramen",
+        "caldo vegetal",
+        "verduras",
+        "tofu",
+        "shiitake",
+        "pacchui",
+        "huevo",
+        "nori",
+        "cebollina"
+      ],
+      "attributes": {
+        "proteins": [
+          "tofu",
+          "huevo"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": "caliente",
+        "methods": [
+          "caldo"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": "vegetariano_base",
+        "serving": null,
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "No vegano por el huevo. Se conserva la denominación pacchui de la carta; validar escritura."
+    },
+    {
+      "id": "chicken-katsu",
+      "category_id": "oshokuji",
+      "name": "Chicken Katsu",
+      "price_pen": 39,
+      "description": "Pechuga de pollo al panko con vegetales salteados, arroz blanco y salsa tonkatsu.",
+      "ingredients": [
+        "pollo",
+        "panko",
+        "salsa tonkatsu",
+        "vegetales",
+        "salsa tare",
+        "arroz blanco"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "panko",
+          "salteado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "masu-katsu",
+      "category_id": "oshokuji",
+      "name": "Masu Katsu",
+      "price_pen": 39,
+      "description": "Trucha al panko con vegetales salteados y arroz blanco.",
+      "ingredients": [
+        "trucha",
+        "panko",
+        "vegetales",
+        "salsa tare",
+        "arroz blanco"
+      ],
+      "attributes": {
+        "proteins": [
+          "trucha"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "panko",
+          "salteado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Acompañamientos iguales a Chicken Katsu; salsa tonkatsu no se especifica de forma independiente."
+    },
+    {
+      "id": "yaki-soba",
+      "category_id": "oshokuji",
+      "name": "Yaki Soba",
+      "price_pen": 37,
+      "description": "Pasta soba al wok con pollo y vegetales, de sabor salado nikkei.",
+      "ingredients": [
+        "pollo",
+        "vegetales",
+        "pasta soba"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [
+          "salado"
+        ],
+        "spice_level": null,
+        "textures": [
+          "consistente"
+        ],
+        "temperature": null,
+        "methods": [
+          "wok"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "udon-saltado-nikkei",
+      "category_id": "oshokuji",
+      "name": "Udon saltado Nikkei",
+      "price_pen": 48,
+      "description": "Lomo fino de res salteado con udon, cebolla y tomate.",
+      "ingredients": [
+        "lomo fino de res",
+        "pasta udon",
+        "cebolla",
+        "tomate"
+      ],
+      "attributes": {
+        "proteins": [
+          "res"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "salteado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "aeropuerto-nikkei",
+      "category_id": "oshokuji",
+      "name": "Aeropuerto Nikkei",
+      "price_pen": 43,
+      "description": "Arroz y pasta soba con costillar de cerdo y sazón oriental.",
+      "ingredients": [
+        "costillar de cerdo",
+        "arroz",
+        "pasta soba",
+        "salsa oriental"
+      ],
+      "attributes": {
+        "proteins": [
+          "cerdo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "salteado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "No publicar la composición de la salsa."
+    },
+    {
+      "id": "costillar-bbq",
+      "category_id": "oshokuji",
+      "name": "Costillar BBQ",
+      "price_pen": 42,
+      "description": "Costillar de sabor dulce y ahumado, con papas fritas y ensalada.",
+      "ingredients": [
+        "costillar",
+        "salsa BBQ",
+        "papas fritas",
+        "ensalada"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [
+          "dulce",
+          "ahumado"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Especie del costillar no explicitada para este plato; no usar como filtro de proteína hasta confirmar."
+    },
+    {
+      "id": "costillar-nikkei",
+      "category_id": "oshokuji",
+      "name": "Costillar Nikkei",
+      "price_pen": 45,
+      "description": "Costillar en salsa tare agridulce, con papas fritas y ensalada.",
+      "ingredients": [
+        "costillar",
+        "salsa tare",
+        "papas fritas",
+        "ensalada"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [
+          "agridulce"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "nikkei"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Especie del costillar no explicitada para este plato; no usar como filtro de proteína hasta confirmar."
+    },
+    {
+      "id": "alitas-bbq",
+      "category_id": "teba",
+      "name": "Alitas BBQ",
+      "price_pen": 29,
+      "description": "Alitas doradas a la parrilla en salsa BBQ, con papas fritas nativas.",
+      "ingredients": [
+        "pollo",
+        "salsa BBQ",
+        "papas fritas nativas"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [
+          "dulce",
+          "ahumado"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": 6,
+        "shareable": true,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "parrilla"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "alitas-buffalo",
+      "category_id": "teba",
+      "name": "Alitas Buffalo",
+      "price_pen": 29,
+      "description": "Alitas doradas a la parrilla en salsa Buffalo, con papas fritas nativas.",
+      "ingredients": [
+        "pollo",
+        "salsa Buffalo",
+        "papas fritas nativas"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [
+          "ahumado"
+        ],
+        "spice_level": "intenso",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": 6,
+        "shareable": true,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "parrilla"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "alitas-picantes",
+      "category_id": "teba",
+      "name": "Alitas Picantes",
+      "price_pen": 29,
+      "description": "Alitas doradas a la parrilla en salsa picante, con papas fritas nativas.",
+      "ingredients": [
+        "pollo",
+        "salsa picante",
+        "papas fritas nativas"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [],
+        "spice_level": "medio",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": 6,
+        "shareable": true,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "parrilla"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "alitas-jirka-tumbo",
+      "category_id": "teba",
+      "name": "Alitas Jirka en salsa de Tumbo",
+      "price_pen": 30,
+      "description": "Alitas doradas a la parrilla en salsa de tumbo, con papas fritas nativas.",
+      "ingredients": [
+        "pollo",
+        "salsa de tumbo",
+        "papas fritas nativas"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [
+          "agridulce"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": 6,
+        "shareable": true,
+        "course": "salado",
+        "discovery_tags": [
+          "regional"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "parrilla"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "muslitos-acevichados",
+      "category_id": "teba",
+      "name": "Muslitos de pollo en salsa acevichada",
+      "price_pen": 33,
+      "description": "Muslitos de pollo dorados a la parrilla, con salsa acevichada y papas fritas nativas.",
+      "ingredients": [
+        "pollo",
+        "salsa acevichada",
+        "papas fritas nativas"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [],
+        "spice_level": "suave",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": true,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "parrilla"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "La confirmación de seis piezas (tres alitas) es general para alitas; cantidad de muslitos por confirmar."
+    },
+    {
+      "id": "poke-acevichado",
+      "category_id": "poke",
+      "name": "Poke acevichado",
+      "price_pen": 32,
+      "description": "Arroz shari, langostino crocante, palta y láminas de corvina en salsa acevichada.",
+      "ingredients": [
+        "arroz shari",
+        "lechuga",
+        "langostino",
+        "palta",
+        "corvina",
+        "salsa acevichada",
+        "camote crocante"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [
+          "crocante"
+        ],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "fusion"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "poke-tropical",
+      "category_id": "poke",
+      "name": "Poke Tropical",
+      "price_pen": 32,
+      "description": "Salmón crudo, mango y palta con salsa de anguila y camote crocante.",
+      "ingredients": [
+        "arroz shari",
+        "lechuga",
+        "mango",
+        "palta",
+        "salmón",
+        "salsa de anguila",
+        "camote crocante"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon",
+          "anguila"
+        ],
+        "flavors": [
+          "dulce"
+        ],
+        "spice_level": null,
+        "textures": [
+          "crocante"
+        ],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "frutal"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "fusion"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "poke-huascaran",
+      "category_id": "poke",
+      "name": "Poke Huascarán",
+      "price_pen": 35,
+      "description": "Trucha cruda, langostino crocante y palta sobre arroz con quinua y salsa acevichada.",
+      "ingredients": [
+        "arroz shari",
+        "quinua",
+        "langostino",
+        "trucha",
+        "palta",
+        "salsa acevichada"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "trucha"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "regional"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "fusion"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "La carta indica arroz y quinua; se conservan ambos hasta confirmar cambios."
+    },
+    {
+      "id": "poke-chicken",
+      "category_id": "poke",
+      "name": "Poke Chicken",
+      "price_pen": 32,
+      "description": "Pollo empanizado, palta y verduras con arroz y salsa acevichada.",
+      "ingredients": [
+        "arroz shari",
+        "lechuga",
+        "palta",
+        "pepino",
+        "zanahoria",
+        "pollo",
+        "salsa acevichada"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "furay"
+        ],
+        "raw_or_seared_protein": "cooked_confirmed",
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "fusion"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "veggie-poke",
+      "category_id": "poke",
+      "name": "Veggie Poke",
+      "price_pen": 32,
+      "description": "Quinua, verduras, palta y zucchini crocante con salsa Jirka.",
+      "ingredients": [
+        "quinua",
+        "zanahoria",
+        "palta",
+        "zucchini",
+        "col morada",
+        "salsa Jirka"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "panko"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": "vegetariano_base",
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "fusion"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Contiene miel; no vegano. No revelar fórmula de salsa."
+    },
+    {
+      "id": "poke-jirka",
+      "category_id": "poke",
+      "name": "Poke Jirka",
+      "price_pen": 35,
+      "description": "Quinua, trucha crocante, mango, palta y cushuro en salsa de tumbo.",
+      "ingredients": [
+        "quinua",
+        "palta",
+        "mango",
+        "trucha",
+        "alcaparras",
+        "cushuro",
+        "salsa de tumbo"
+      ],
+      "attributes": {
+        "proteins": [
+          "trucha"
+        ],
+        "flavors": [
+          "agridulce"
+        ],
+        "spice_level": null,
+        "textures": [
+          "crocante"
+        ],
+        "temperature": null,
+        "methods": [
+          "furay",
+          "frito"
+        ],
+        "raw_or_seared_protein": "cooked_confirmed",
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "regional",
+          "frutal"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "fusion"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "arroz-teriyaki",
+      "category_id": "yakimeshi",
+      "name": "Arroz Teriyaki",
+      "price_pen": 31,
+      "description": "Arroz al wok con pollo y tortilla de huevo, con toque dulce de salsa de anguila.",
+      "ingredients": [
+        "arroz",
+        "pollo",
+        "huevo",
+        "salsa de ostión",
+        "shoyu",
+        "salsa teriyaki",
+        "salsa de anguila"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo",
+          "huevo",
+          "anguila"
+        ],
+        "flavors": [
+          "salado",
+          "dulce_sutil"
+        ],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "wok"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "ebi-yakimeshi",
+      "category_id": "yakimeshi",
+      "name": "Ebi Yakimeshi",
+      "price_pen": 39,
+      "description": "Langostinos, vegetales y arroz al wok, de sabor salado con un toque dulce.",
+      "ingredients": [
+        "langostino",
+        "vegetales",
+        "arroz"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino"
+        ],
+        "flavors": [
+          "salado",
+          "dulce_sutil"
+        ],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "wok"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Composición de salsas no especificada."
+    },
+    {
+      "id": "tori-yakimeshi",
+      "category_id": "yakimeshi",
+      "name": "Tori Yakimeshi",
+      "price_pen": 38,
+      "description": "Pollo, vegetales y arroz al wok, de sabor salado con un toque dulce.",
+      "ingredients": [
+        "pollo",
+        "vegetales",
+        "arroz"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [
+          "salado",
+          "dulce_sutil"
+        ],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "wok"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "veggie-teriyaki",
+      "category_id": "yakimeshi",
+      "name": "Veggie Teriyaki",
+      "price_pen": 29,
+      "description": "Arroz y vegetales al wok con huevo y salsa de ostión.",
+      "ingredients": [
+        "vegetales",
+        "arroz",
+        "huevo",
+        "salsa de ostión"
+      ],
+      "attributes": {
+        "proteins": [
+          "huevo"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "wok"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": "no_vegetariano",
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "No ofrecer como vegetariano ni vegano; salsa de ostión convencional, composición comercial por confirmar."
+    },
+    {
+      "id": "nigiri-niku-tataki",
+      "category_id": "nigiris",
+      "name": "Res - Niku Tataki",
+      "price_pen": 18,
+      "description": "Nigiri de res sellada por fuera, con arroz, wasabi y chimichurri.",
+      "ingredients": [
+        "res",
+        "arroz",
+        "wasabi",
+        "chimichurri",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "res"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "sellado"
+        ],
+        "raw_or_seared_protein": "surface_seared",
+        "diet": null,
+        "serving": null,
+        "pieces": 2,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": true,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Todos contienen wasabi; intensidad de picante no especificada."
+    },
+    {
+      "id": "nigiri-shake",
+      "category_id": "nigiris",
+      "name": "Salmón - Shake",
+      "price_pen": 14,
+      "description": "Nigiri de salmón crudo, con arroz y wasabi.",
+      "ingredients": [
+        "salmón",
+        "arroz",
+        "wasabi",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 2,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": true,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Todos contienen wasabi; intensidad de picante no especificada."
+    },
+    {
+      "id": "nigiri-maguro",
+      "category_id": "nigiris",
+      "name": "Atún - Maguro",
+      "price_pen": 12,
+      "description": "Nigiri de atún crudo, con arroz y wasabi.",
+      "ingredients": [
+        "atún",
+        "arroz",
+        "wasabi",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "atun"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 2,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": true,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Todos contienen wasabi; intensidad de picante no especificada."
+    },
+    {
+      "id": "nigiri-ebi",
+      "category_id": "nigiris",
+      "name": "Langostino - Ebi",
+      "price_pen": 12,
+      "description": "Nigiri de langostino cocido, con arroz y wasabi.",
+      "ingredients": [
+        "langostino",
+        "arroz",
+        "wasabi",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "cooked_confirmed",
+        "diet": null,
+        "serving": null,
+        "pieces": 2,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": true,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Todos contienen wasabi; intensidad de picante no especificada."
+    },
+    {
+      "id": "nigiri-tako",
+      "category_id": "nigiris",
+      "name": "Pulpo - Tako",
+      "price_pen": 14,
+      "description": "Nigiri de pulpo cocido, con arroz y wasabi.",
+      "ingredients": [
+        "pulpo",
+        "arroz",
+        "wasabi",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "pulpo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "cooked_confirmed",
+        "diet": null,
+        "serving": null,
+        "pieces": 2,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": true,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Todos contienen wasabi; intensidad de picante no especificada."
+    },
+    {
+      "id": "nigiri-corvina",
+      "category_id": "nigiris",
+      "name": "Pescado blanco (corvina)",
+      "price_pen": 14,
+      "description": "Nigiri de corvina cruda, con arroz y wasabi.",
+      "ingredients": [
+        "corvina",
+        "arroz",
+        "wasabi",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 2,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": true,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Todos contienen wasabi; intensidad de picante no especificada."
+    },
+    {
+      "id": "sashimi-shake",
+      "category_id": "sashimi",
+      "name": "Salmón - Shake",
+      "price_pen": 28,
+      "description": "Cortes de salmón crudo, con zanahoria y kiuri; sin arroz.",
+      "ingredients": [
+        "salmón",
+        "zanahoria",
+        "kiuri",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Wasabi opcional; salsa de soja aparte."
+    },
+    {
+      "id": "sashimi-maguro",
+      "category_id": "sashimi",
+      "name": "Atún - Maguro",
+      "price_pen": 25,
+      "description": "Cortes de atún crudo, con zanahoria y kiuri; sin arroz.",
+      "ingredients": [
+        "atún",
+        "zanahoria",
+        "kiuri",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "atun"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Wasabi opcional; salsa de soja aparte."
+    },
+    {
+      "id": "sashimi-ebi",
+      "category_id": "sashimi",
+      "name": "Langostino - Ebi",
+      "price_pen": 25,
+      "description": "Cortes de langostino cocido, con zanahoria y kiuri; sin arroz.",
+      "ingredients": [
+        "langostino",
+        "zanahoria",
+        "kiuri",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "cooked_confirmed",
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Wasabi opcional; salsa de soja aparte."
+    },
+    {
+      "id": "sashimi-tako",
+      "category_id": "sashimi",
+      "name": "Pulpo - Tako",
+      "price_pen": 28,
+      "description": "Cortes de pulpo cocido, con zanahoria y kiuri; sin arroz.",
+      "ingredients": [
+        "pulpo",
+        "zanahoria",
+        "kiuri",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "pulpo"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "cooked_confirmed",
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Wasabi opcional; salsa de soja aparte."
+    },
+    {
+      "id": "sashimi-corvina",
+      "category_id": "sashimi",
+      "name": "Pescado blanco (corvina)",
+      "price_pen": 35,
+      "description": "Cortes de corvina cruda, con zanahoria y kiuri; sin arroz.",
+      "ingredients": [
+        "corvina",
+        "zanahoria",
+        "kiuri",
+        "salsa de soja (acompañamiento)"
+      ],
+      "attributes": {
+        "proteins": [
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": "contains_raw",
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [
+          "japones"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Wasabi opcional; salsa de soja aparte."
+    },
+    {
+      "id": "unas-cangrejo",
+      "category_id": "age-mono",
+      "name": "Uñas de cangrejo",
+      "price_pen": 35,
+      "description": "Uñas de cangrejo empanizadas, con sazón peruano-japonesa.",
+      "ingredients": [
+        "cangrejo"
+      ],
+      "attributes": {
+        "proteins": [
+          "cangrejo"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito",
+          "rebozado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "ebi-tempura",
+      "category_id": "age-mono",
+      "name": "Ebi tempura",
+      "price_pen": 28,
+      "description": "Langostino en tempura, ideal como entrada o para compartir.",
+      "ingredients": [
+        "langostino"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito",
+          "rebozado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 6,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "tempura-verduras",
+      "category_id": "age-mono",
+      "name": "Tempura de verduras de estación",
+      "price_pen": 25,
+      "description": "Verduras de estación rebozadas; selección habitual de brócoli, coliflor y zucchini.",
+      "ingredients": [
+        "verduras de estación",
+        "brócoli",
+        "coliflor",
+        "zucchini"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito",
+          "rebozado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": "vegano_base",
+        "serving": null,
+        "pieces": 10,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Verduras sujetas a temporada; aptitud vegana solo de base."
+    },
+    {
+      "id": "tori-tempura",
+      "category_id": "age-mono",
+      "name": "Tori tempura",
+      "price_pen": 29,
+      "description": "Pollo en tempura, ideal como entrada o para compartir.",
+      "ingredients": [
+        "pollo"
+      ],
+      "attributes": {
+        "proteins": [
+          "pollo"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito",
+          "rebozado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 10,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "trucha-tempura",
+      "category_id": "age-mono",
+      "name": "Trucha tempura",
+      "price_pen": 27,
+      "description": "Trucha en tempura, ideal como entrada o para compartir.",
+      "ingredients": [
+        "trucha"
+      ],
+      "attributes": {
+        "proteins": [
+          "trucha"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito",
+          "rebozado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 8,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "tempura-salmon",
+      "category_id": "age-mono",
+      "name": "Tempura de Salmón",
+      "price_pen": 30,
+      "description": "Salmón en tempura, ideal como entrada o para compartir.",
+      "ingredients": [
+        "salmón"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": "ninguno",
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito",
+          "rebozado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": null,
+        "pieces": 8,
+        "shareable": true,
+        "course": "entrada",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "japones"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "banana-tempura",
+      "category_id": "postres",
+      "name": "Banana Tempura",
+      "price_pen": 25,
+      "description": "Plátano crocante con helado de temporada, frutos del bosque y coulis frutal.",
+      "ingredients": [
+        "plátano",
+        "helado de temporada",
+        "frutos del bosque",
+        "coulis de maracuyá y fresa"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [
+          "consistente",
+          "crocante"
+        ],
+        "temperature": null,
+        "methods": [
+          "rebozado",
+          "frito"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": true,
+        "course": "postre",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "postre"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "maki-huascaran",
+      "category_id": "postres",
+      "name": "Maki Huascarán",
+      "price_pen": 33,
+      "description": "Panqueque relleno de helados de arándano, chocolate y frambuesa; refrescante.",
+      "ingredients": [
+        "panqueque",
+        "helado de arándano",
+        "helado de chocolate",
+        "helado de frambuesa"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [
+          "refrescante"
+        ],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": true,
+        "course": "postre",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "postre"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "cheesecake-matcha",
+      "category_id": "postres",
+      "name": "Cheesecake de Matcha",
+      "price_pen": 29,
+      "description": "Cheesecake de matcha con helado de temporada, fresas y arándanos.",
+      "ingredients": [
+        "cheesecake",
+        "matcha",
+        "helado de temporada",
+        "fresa",
+        "arándano"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": true,
+        "course": "postre",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "postre"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "matcha-jirka",
+      "category_id": "postres",
+      "name": "Matcha Jirka",
+      "price_pen": 29,
+      "description": "Selva negra rellena de matcha, bañada en coulis de fresa.",
+      "ingredients": [
+        "selva negra",
+        "matcha",
+        "coulis de fresa"
+      ],
+      "attributes": {
+        "proteins": [],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": true,
+        "course": "postre",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "postre"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "ceviche-clasico",
+      "category_id": "peru-ryori",
+      "name": "Ceviche clásico (corvina)",
+      "price_pen": 55,
+      "description": "Ceviche de corvina con choclo, camote, cebolla y cancha.",
+      "ingredients": [
+        "corvina",
+        "choclo",
+        "camote",
+        "cebolla",
+        "cancha"
+      ],
+      "attributes": {
+        "proteins": [
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": "medio",
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [
+          "citrico"
+        ],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "tiradito-nikkei",
+      "category_id": "peru-ryori",
+      "name": "Tiradito Nikkei (corvina)",
+      "price_pen": 49,
+      "description": "Corvina con salsa nikkei de ají amarillo, de sabor ácido y picante moderado.",
+      "ingredients": [
+        "corvina",
+        "salsa nikkei de ají amarillo"
+      ],
+      "attributes": {
+        "proteins": [
+          "corvina"
+        ],
+        "flavors": [
+          "acido"
+        ],
+        "spice_level": "medio",
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "fusion"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "jalea-mixta",
+      "category_id": "peru-ryori",
+      "name": "Jalea Mixta",
+      "price_pen": 49,
+      "description": "Pescado y mariscos con sarza criolla, limón y yuca frita.",
+      "ingredients": [
+        "pescado",
+        "pulpo",
+        "langostino",
+        "calamar",
+        "conchas de abanico",
+        "sarza criolla",
+        "limón",
+        "yuca frita"
+      ],
+      "attributes": {
+        "proteins": [
+          "pescado_no_especificado",
+          "pulpo",
+          "langostino",
+          "calamar",
+          "conchas"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "chicharron-pescado",
+      "category_id": "peru-ryori",
+      "name": "Chicharrón de pescado (corvina)",
+      "price_pen": 55,
+      "description": "Corvina frita con sarza criolla y yuca frita.",
+      "ingredients": [
+        "corvina",
+        "sarza criolla",
+        "yuca frita"
+      ],
+      "attributes": {
+        "proteins": [
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "frito"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "arroz-mariscos",
+      "category_id": "peru-ryori",
+      "name": "Arroz con mariscos",
+      "price_pen": 48,
+      "description": "Arroz con langostinos, pulpo, calamar y conchas de abanico, ligeramente picante.",
+      "ingredients": [
+        "arroz",
+        "langostino",
+        "pulpo",
+        "calamar",
+        "conchas de abanico"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "pulpo",
+          "calamar",
+          "conchas"
+        ],
+        "flavors": [
+          "salado"
+        ],
+        "spice_level": "suave",
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "chaufa-mariscos",
+      "category_id": "peru-ryori",
+      "name": "Chaufa de mariscos",
+      "price_pen": 48,
+      "description": "Arroz con langostinos, pulpo, calamar y conchas de abanico en salsa oriental.",
+      "ingredients": [
+        "arroz",
+        "langostino",
+        "pulpo",
+        "calamar",
+        "conchas de abanico",
+        "salsa oriental"
+      ],
+      "attributes": {
+        "proteins": [
+          "langostino",
+          "pulpo",
+          "calamar",
+          "conchas"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "sudado-pescado",
+      "category_id": "peru-ryori",
+      "name": "Sudado de pescado (corvina)",
+      "price_pen": 55,
+      "description": "Sudado de corvina con arroz blanco y yuca sancochada.",
+      "ingredients": [
+        "corvina",
+        "arroz blanco",
+        "yuca sancochada"
+      ],
+      "attributes": {
+        "proteins": [
+          "corvina"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "sudado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": "Ingredientes del fondo no confirmados."
+    },
+    {
+      "id": "lomo-saltado",
+      "category_id": "peru-ryori",
+      "name": "Lomo saltado",
+      "price_pen": 45,
+      "description": "Lomo fino salteado con arroz blanco y papas fritas nativas.",
+      "ingredients": [
+        "lomo fino de res",
+        "arroz blanco",
+        "papas fritas nativas"
+      ],
+      "attributes": {
+        "proteins": [
+          "res"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "salteado"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "salmon-parrilla",
+      "category_id": "peru-ryori",
+      "name": "Salmón a la parrilla",
+      "price_pen": 45,
+      "description": "Salmón a la parrilla con papas fritas nativas y ensalada fresca.",
+      "ingredients": [
+        "salmón",
+        "papas fritas nativas",
+        "ensalada"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "salmon-plancha",
+      "category_id": "peru-ryori",
+      "name": "Salmón a la plancha",
+      "price_pen": 45,
+      "description": "Salmón a la plancha con papas fritas nativas y ensalada fresca.",
+      "ingredients": [
+        "salmón",
+        "papas fritas nativas",
+        "ensalada"
+      ],
+      "attributes": {
+        "proteins": [
+          "salmon"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "plancha"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "trucha-plancha-parrilla",
+      "category_id": "peru-ryori",
+      "name": "Trucha a la plancha o parrilla",
+      "price_pen": 35,
+      "description": "Trucha a la plancha o parrilla con papas fritas nativas y ensalada fresca.",
+      "ingredients": [
+        "trucha",
+        "papas fritas nativas",
+        "ensalada"
+      ],
+      "attributes": {
+        "proteins": [
+          "trucha"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "plancha",
+          "parrilla"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [
+          "regional"
+        ],
+        "inferred_flavors": [],
+        "inferred_textures": [],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    },
+    {
+      "id": "chicharron-trucha",
+      "category_id": "peru-ryori",
+      "name": "Chicharrón de trucha al panko",
+      "price_pen": 42,
+      "description": "Trucha empanizada al panko con papas fritas nativas y ensalada fresca.",
+      "ingredients": [
+        "trucha",
+        "panko",
+        "papas fritas nativas",
+        "ensalada"
+      ],
+      "attributes": {
+        "proteins": [
+          "trucha"
+        ],
+        "flavors": [],
+        "spice_level": null,
+        "textures": [],
+        "temperature": null,
+        "methods": [
+          "panko",
+          "frito"
+        ],
+        "raw_or_seared_protein": null,
+        "diet": null,
+        "serving": "individual",
+        "pieces": null,
+        "shareable": null,
+        "course": "salado",
+        "discovery_tags": [],
+        "inferred_flavors": [],
+        "inferred_textures": [
+          "crocante"
+        ],
+        "pieces_approximate": false,
+        "has_wasabi": null,
+        "style": "peruano"
+      },
+      "availability": null,
+      "is_published": false,
+      "is_new": null,
+      "is_featured": null,
+      "media": {
+        "cover_image": null,
+        "cover_video": null,
+        "photos": []
+      },
+      "internal_note": null
+    }
+  ]
+}

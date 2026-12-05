@@ -1,0 +1,951 @@
+<title>Carta Jirka Nikkei</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: contraste editorial — base clara (blanco cálido) con zonas negras inmersivas; galería asimétrica en columnas equilibradas; Kenji flotante abajo a la derecha. */
+:root{
+  --rojo:#C11F31; --negro:#000000; --tierra:#964C33; --azul:#8FADBF; --crema:#FAF7F0;
+  --tinta:#16110E; --gris:#6B615B; --linea:#E6DFD3; --papel:#F2EDE3; --carbon:#0E0C0B; --carbon-2:#1A1715;
+  --ok:#2F6B4F;
+  /* Bahnschrift (manual Jirka). Barlow es solo respaldo web hasta verificar licencia. */
+  --f:"Bahnschrift","Barlow","DIN Alternate","Segoe UI",system-ui,sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+  --sb:env(safe-area-inset-bottom, 0px); --st:env(safe-area-inset-top, 0px);
+  --ease:cubic-bezier(.2,.7,.2,1); --t:280ms;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{background:var(--crema)}
+body{color:var(--tinta);font-family:var(--f);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);z-index:25;background:var(--crema)}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:2px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+svg{display:block}
+
+/* ---------- Cabecera ---------- */
+.top{position:sticky;top:var(--st);z-index:20;background:var(--crema);border-bottom:1px solid var(--linea)}
+.bar{display:flex;align-items:center;min-height:60px}
+.top-act{display:flex;gap:2px;flex:none;padding:0 calc(var(--gr) - 6px) 0 6px;border-left:1px solid var(--linea);background:var(--crema)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative;transition:background var(--t) var(--ease)}
+.icon-btn:active{background:var(--papel)}
+.icon-btn svg{width:22px;height:22px}
+.count{position:absolute;top:6px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--rojo);color:var(--crema);font-size:11px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;transform:scale(1);transition:transform 220ms var(--ease)}
+.count.zero{transform:scale(0)}
+.count.pop{animation:pop 320ms var(--ease)}
+@keyframes pop{50%{transform:scale(1.35)}}
+.search-row{display:flex;gap:8px;align-items:center;padding:0 var(--gr) 10px var(--gl)}
+.search-row input{flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid var(--linea);background:#fff;padding:0 16px;font:inherit;font-size:16px;color:var(--tinta)}
+.search-row input:focus{outline:none;border-color:var(--tinta)}
+.link-btn{font-size:14px;font-weight:500;color:var(--rojo);padding:10px 4px}
+
+.cats{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 12px var(--gl);scroll-padding-left:var(--gl);-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 15px;border-radius:18px;border:1px solid var(--linea);font-size:14px;font-weight:500;white-space:nowrap;transition:background var(--t) var(--ease),color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.chip[aria-pressed="true"]{background:var(--negro);color:var(--crema);border-color:var(--negro)}
+
+/* ---------- Intro (zona negra) ---------- */
+.intro{background:var(--negro);color:var(--crema);position:relative;overflow:hidden}
+/* Seigaiha: las ondas del bowl de ramen del isotipo, muy tenues */
+.intro::after{content:"";position:absolute;right:-20px;bottom:-12px;width:62%;height:78%;pointer-events:none;opacity:.9;
+  --w:rgba(250,247,240,.075);
+  background:
+   radial-gradient(circle at 50% 100%, #000 0 7px, var(--w) 7px 8.5px, #000 8.5px 13px, var(--w) 13px 14.5px, #000 14.5px 19px, var(--w) 19px 20.5px, #000 20.5px 23px, transparent 23px) 0 0/48px 24px,
+   radial-gradient(circle at 50% 100%, #000 0 7px, var(--w) 7px 8.5px, #000 8.5px 13px, var(--w) 13px 14.5px, #000 14.5px 19px, var(--w) 19px 20.5px, #000 20.5px 23px, transparent 23px) 24px 12px/48px 24px;
+  -webkit-mask-image:radial-gradient(ellipse at 100% 100%, #000 20%, transparent 72%);mask-image:radial-gradient(ellipse at 100% 100%, #000 20%, transparent 72%)}
+.intro-in{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:30px var(--gr) 26px var(--gl);display:grid;gap:14px;justify-items:start}
+.logo{display:block;width:168px;height:auto;max-width:100%;margin:6px 0 10px}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--azul);font-weight:500}
+.lead{font-weight:300;font-size:17px;line-height:1.45;max-width:32ch;color:#E9E3D8}
+.intro-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:6px}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#D9D2C6;min-height:36px}
+.switch .knob{width:34px;height:20px;border-radius:10px;background:#3A3431;position:relative;transition:background var(--t) var(--ease)}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--crema);transition:transform var(--t) var(--ease)}
+.switch[aria-pressed="true"] .knob{background:var(--rojo)}
+.switch[aria-pressed="true"] .knob::after{transform:translateX(14px)}
+.proto{font-size:11.5px;color:#9A9089;letter-spacing:.04em}
+
+/* ---------- Galería ---------- */
+main{max-width:960px;margin:0 auto;padding:8px var(--gr) 120px var(--gl)}
+.sec{padding-top:30px;display:grid;gap:12px}
+.sec-h{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
+.sec-h h2{font-size:28px;font-weight:700;line-height:1.05;text-wrap:balance}
+.sec-sub{font-size:13.5px;font-weight:300;color:var(--gris)}
+.row-wide{display:block}
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;align-items:start}
+.col{display:grid;gap:10px;min-width:0}
+.card{position:relative;border-radius:14px;overflow:hidden;background:var(--carbon);isolation:isolate}
+.card-open{display:block;width:100%;text-align:left;color:var(--crema)}
+.cover{position:relative;display:block;width:100%;max-width:100%;overflow:hidden;
+  background:
+   radial-gradient(120% 85% at var(--lx,65%) var(--ly,30%), rgba(var(--ta),.55), transparent 56%),
+   radial-gradient(90% 70% at 12% 108%, rgba(var(--tb),.26), transparent 62%),
+   var(--carbon)}
+.plate{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1/.66;transform:translate(-50%,-46%);border-radius:50%;
+  background:radial-gradient(ellipse at 38% 32%, rgba(250,247,240,.20), rgba(250,247,240,.05) 55%, rgba(0,0,0,.25) 75%);
+  box-shadow:inset 0 0 0 1px rgba(250,247,240,.14), 0 22px 40px rgba(0,0,0,.55)}
+.plate::after{content:"";position:absolute;inset:20%;border-radius:50%;background:radial-gradient(ellipse at 45% 40%, rgba(var(--ta),.55), rgba(var(--ta),.18) 70%);box-shadow:inset 0 0 0 1px rgba(250,247,240,.08)}
+.card-meta{position:absolute;inset:auto 0 0 0;padding:34px 12px 11px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,0))}
+.card-name{font-weight:600;font-size:15.5px;line-height:1.15;text-wrap:balance}
+.wide .card-name{font-size:21px}
+.price{font-weight:500;font-variant-numeric:tabular-nums;font-size:14px;color:#EFE8DC}
+.card .heart{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center}
+.heart .hb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform 200ms var(--ease),background 200ms}
+.heart svg{width:18px;height:18px;fill:none;stroke:var(--crema);stroke-width:1.8;transition:fill 200ms,stroke 200ms}
+.heart[aria-pressed="true"] svg{fill:var(--rojo);stroke:var(--rojo)}
+.heart[aria-pressed="true"] .hb{background:var(--crema)}
+.heart:active .hb{transform:scale(.88)}
+.badge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--crema);color:var(--tinta)}
+.card.out .cover{filter:grayscale(.85) brightness(.75)}
+.ph-tag{position:absolute;left:12px;top:12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,247,240,.55)}
+.card .ph-tag{display:none}
+.wide .ph-tag{display:block}
+.card.out .ph-tag{display:none}
+
+.empty{padding:28px 0;display:grid;gap:12px;justify-items:start}
+.empty p{font-weight:300;font-size:16px;max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;font-weight:500;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform 160ms var(--ease),background var(--t)}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--negro);color:var(--crema)}
+.btn-red{background:var(--rojo);color:var(--crema)}
+.btn-line{border:1px solid var(--linea);background:#fff}
+.end{padding:44px 0 0;text-align:center;font-size:13px;color:var(--gris);font-weight:300}
+
+/* ---------- Flotantes ---------- */
+.fab{position:fixed;z-index:30;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(10px + var(--sb));width:80px;height:68px;display:grid;place-items:center;border-radius:50%}
+.fab .kenji{width:80px;height:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.fab.hide{opacity:0;pointer-events:none;transform:translateY(16px)}
+.fab{transition:opacity var(--t) var(--ease),transform var(--t) var(--ease)}
+.bubble{position:fixed;z-index:30;right:calc(92px + env(safe-area-inset-right,0px));bottom:calc(34px + var(--sb));max-width:min(250px,calc(100vw - 120px));background:var(--negro);color:var(--crema);border-radius:16px 16px 4px 16px;padding:12px 34px 12px 14px;font-size:14.5px;font-weight:400;line-height:1.35;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:rise 320ms var(--ease) both;text-align:left}
+.bubble .x{position:absolute;top:2px;right:2px;width:32px;height:32px;display:grid;place-items:center;color:#9A9089;font-size:18px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.fav-cta{position:fixed;z-index:29;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(24px + var(--sb));height:44px;padding:0 18px;border-radius:22px;background:var(--crema);color:var(--tinta);border:1px solid var(--tinta);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:opacity var(--t),transform var(--t) var(--ease)}
+.fav-cta svg{width:16px;height:16px;fill:var(--rojo);stroke:var(--rojo)}
+.fav-cta.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+.toast{position:fixed;z-index:31;left:calc(14px + env(safe-area-inset-left,0px));right:calc(100px + env(safe-area-inset-right,0px));bottom:calc(80px + var(--sb));max-width:380px;background:var(--negro);color:var(--crema);border-radius:12px;padding:6px 6px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:opacity 250ms,transform 250ms var(--ease)}
+.toast.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+.toast button{color:#F4A3AC;font-weight:500;padding:10px 10px;white-space:nowrap}
+
+/* ---------- Kenji (mascota) ---------- */
+.kenji{overflow:visible}
+.kenji .k-all{transform-origin:84px 58px;animation:float 3.6s ease-in-out infinite}
+.kenji .k-shadow{transform-origin:84px 108px;animation:shadow 3.6s ease-in-out infinite}
+.kenji .k-fin{transform-origin:84px 72px;animation:fin 1.8s ease-in-out infinite}
+.kenji .k-tail{transform-origin:44px 58px;animation:tail 2.4s ease-in-out infinite}
+.kenji .k-open,.kenji .k-o{opacity:0}
+.kenji .k-happy,.kenji .k-open,.kenji .k-smile,.kenji .k-o{transition:opacity 220ms}
+@keyframes float{50%{transform:translateY(-3px) rotate(-1.5deg)}}
+@keyframes shadow{50%{transform:scaleX(.85);opacity:.08}}
+@keyframes fin{50%{transform:rotate(-12deg)}}
+@keyframes tail{50%{transform:skewY(7deg)}}
+.st-greet .kenji .k-all{animation:greet 1.4s var(--ease) 2}
+@keyframes greet{30%{transform:rotate(-9deg) translateY(-2px)}60%{transform:rotate(3deg)}}
+.st-greet .kenji .k-happy,.st-think .kenji .k-happy{opacity:0}
+.st-greet .kenji .k-open,.st-think .kenji .k-open{opacity:1}
+.st-think .kenji .k-smile{opacity:0}
+.st-think .kenji .k-o{opacity:1}
+.st-think .kenji .k-all{animation:think 2.8s ease-in-out infinite}
+@keyframes think{50%{transform:rotate(6deg) translateY(-2px)}}
+.st-reco .kenji .k-all{animation:reco 1.6s ease-in-out infinite}
+@keyframes reco{50%{transform:translateY(-4px) scale(1.03)}}
+
+/* ---------- Capas (detalle, favoritos) ---------- */
+.layer{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;background:var(--crema);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform var(--t) var(--ease),opacity var(--t) var(--ease),visibility 0s linear var(--t)}
+.layer.open{transform:none;opacity:1;visibility:visible;transition:transform var(--t) var(--ease),opacity var(--t) var(--ease)}
+.d-media{position:relative;background:var(--negro);padding-top:var(--st)}
+.d-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.d-track::-webkit-scrollbar{display:none}
+.d-slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3.6;max-height:62vh}
+.d-slide .plate{width:58%}
+.d-dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.d-dots span{width:6px;height:6px;border-radius:3px;background:rgba(250,247,240,.4);transition:width var(--t) var(--ease),background var(--t)}
+.d-dots span.on{width:18px;background:var(--crema)}
+.float-btn{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:var(--crema);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.float-btn svg{width:20px;height:20px}
+.d-back{top:calc(12px + var(--st));left:calc(12px + env(safe-area-inset-left,0px))}
+.d-zoom{bottom:12px;right:calc(12px + env(safe-area-inset-right,0px))}
+.d-body{max-width:640px;margin:0 auto;padding:22px var(--gr) calc(40px + var(--sb)) var(--gl);display:grid;gap:18px}
+.d-head{display:grid;gap:6px}
+.d-head .eyebrow{color:var(--tierra)}
+.d-title{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.d-title h1{font-size:30px;font-weight:700;line-height:1.05;text-wrap:balance;min-width:0}
+.d-title .price{font-size:22px;color:var(--tinta);white-space:nowrap}
+.avail{font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.avail::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.avail.ok{color:var(--ok)} .avail.out{color:var(--rojo)}
+.d-desc{font-weight:300;font-size:17px;line-height:1.5;max-width:60ch}
+.lbl{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--gris);margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-size:14px;padding:6px 11px;border-radius:8px;background:var(--papel)}
+.tags.prof li{background:transparent;border:1px solid var(--azul);color:#3F5966}
+.k-tip{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:var(--negro);color:var(--crema);border-radius:16px;padding:14px 16px}
+.k-tip .kenji{width:52px;height:44px}
+.k-tip strong{display:block;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#F4A3AC;margin-bottom:3px}
+.k-tip p{font-size:15px;font-weight:400;line-height:1.45}
+.note{font-size:13.5px;font-weight:300;color:var(--gris);line-height:1.45}
+.note b{font-weight:500;color:var(--tinta)}
+.save-btn{width:100%;min-height:52px;border-radius:26px;border:1px solid var(--tinta);display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:500;transition:background var(--t),color var(--t)}
+.save-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.save-btn[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo);color:var(--crema)}
+.save-btn[aria-pressed="true"] svg{fill:currentColor}
+
+.f-head{position:sticky;top:0;z-index:2;background:var(--crema);padding:calc(8px + var(--st)) var(--gr) 8px var(--gl);display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--linea)}
+.f-head h1{font-size:19px;font-weight:700}
+.f-body{max-width:640px;margin:0 auto;padding:22px var(--gr) calc(120px + var(--sb)) var(--gl);display:grid;gap:18px}
+.f-intro{font-size:17px;font-weight:300;line-height:1.45}
+.f-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.f-item{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea)}
+.f-thumb{width:76px;height:76px;border-radius:12px;overflow:hidden;display:block}
+.f-thumb .cover{height:100%}
+.f-name{font-weight:600;font-size:16px;line-height:1.2;text-align:left}
+.f-desc{font-weight:300;font-size:13.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.f-txt{min-width:0;display:grid;gap:3px}
+.f-rm{font-size:13.5px;color:var(--rojo);font-weight:500;padding:12px 4px}
+.f-flag{font-size:13px;font-weight:500;padding:12px 14px;border-radius:10px;background:var(--papel);color:var(--tinta)}
+
+/* ---------- Panel de Kenji ---------- */
+.scrim{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.42);opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s linear var(--t)}
+.scrim.open{opacity:1;visibility:visible;transition:opacity var(--t)}
+.sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;max-height:88vh;display:flex;flex-direction:column;background:var(--crema);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform 320ms var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
+.sheet.open{transform:none}
+.sheet.drag{transition:none}
+.s-top{padding:8px var(--gr) 6px var(--gl);touch-action:none;flex:none}
+.grip{width:38px;height:4px;border-radius:2px;background:#CFC6B8;margin:0 auto 8px}
+.s-head{display:flex;align-items:center;gap:10px}
+.s-head .kenji{width:54px;height:46px;flex:none}
+.s-head .who{flex:1;min-width:0}
+.s-head .who b{display:block;font-weight:700;font-size:17px}
+.s-head .who span{font-size:12.5px;color:var(--gris);font-weight:300}
+.s-body{overflow-y:auto;overscroll-behavior:contain;padding:8px var(--gr) calc(20px + var(--sb)) var(--gl);display:grid;gap:14px}
+.k-say{font-size:19px;font-weight:400;line-height:1.3;text-wrap:balance}
+.k-modes{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.k-mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border-radius:14px;background:#fff;border:1px solid var(--linea);text-align:left;transition:border-color var(--t),transform 160ms var(--ease)}
+.k-mode:active{transform:scale(.985)}
+.k-mode b{display:block;font-weight:600;font-size:16px}
+.k-mode span{font-size:13px;color:var(--gris);font-weight:300}
+.k-mode svg{width:18px;height:18px;flex:none;color:var(--rojo)}
+.k-prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--gris)}
+.k-prog .bar{flex:1;height:3px;border-radius:2px;background:var(--linea);overflow:hidden}
+.k-prog .bar i{display:block;height:100%;background:var(--rojo);transition:width var(--t) var(--ease)}
+.k-opts{display:flex;flex-wrap:wrap;gap:8px}
+.k-opt{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--tinta);font-size:15px;font-weight:500;background:#fff;transition:background 200ms,color 200ms}
+.k-opt.any{border-style:dashed;border-color:var(--gris);color:var(--gris);background:transparent}
+.k-opt[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+.k-nav{display:flex;justify-content:space-between;gap:8px;padding-top:2px}
+.k-nav button{font-size:14px;font-weight:500;color:var(--gris);padding:10px 2px}
+.k-res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.k-card{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:10px;position:relative}
+.k-thumb{width:92px;height:104px;border-radius:11px;overflow:hidden;display:block}
+.k-thumb .cover{height:100%}
+.k-info{min-width:0;display:grid;gap:4px;align-content:start;padding-right:30px}
+.k-info h3{font-weight:600;font-size:16px;line-height:1.2}
+.k-info .price{color:var(--tinta)}
+.k-why{font-size:13.5px;font-weight:300;line-height:1.4;color:#463D38}
+.k-see{justify-self:start;font-size:14px;font-weight:600;color:var(--rojo);padding:6px 0}
+.k-card .heart{position:absolute;top:2px;right:2px;width:44px;height:44px;display:grid;place-items:center}
+.k-card .heart .hb{background:var(--papel)}
+.k-card .heart svg{stroke:var(--tinta)}
+.k-card .heart[aria-pressed="true"] svg{stroke:var(--rojo)}
+.k-warn{font-size:13px;font-weight:400;line-height:1.4;padding:10px 12px;border-radius:10px;background:#E9EFF3;color:#2E4450}
+.k-acts{display:grid;gap:8px}
+.lightbox{position:fixed;inset:0;z-index:60;background:var(--negro);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s linear var(--t)}
+.lightbox.open{opacity:1;visibility:visible;transition:opacity var(--t)}
+.lightbox .cover{width:100%;aspect-ratio:1/1;max-height:100%}
+.lightbox .float-btn{top:calc(12px + var(--st));right:calc(12px + env(safe-area-inset-right,0px))}
+
+@media (min-width:900px){
+  .wide .cover{aspect-ratio:21/9 !important}
+  .sheet{bottom:16px;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:1ms !important;scroll-behavior:auto !important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.4 0 5.5 3.3 4.3 6.6C19.5 15.9 12 20.5 12 20.5z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="intro" id="inicio">
+  <div class="intro-in">
+    <!-- Logotipo original, variante de líneas blancas sobre negro (manual pág. 9). 168 px ≥ 160 px digital (pág. 7). -->
+    <h1 style="margin:0"><img class="logo" src="__LOGO_W__" alt="Jirka Restaurant Nikkei" width="168" height="125"></h1>
+    <p class="eyebrow">Carta digital · Huaraz</p>
+    <p class="lead" id="lead">Cocina nikkei desde Huaraz. Recorre la carta a tu ritmo o deja que Kenji te sugiera algo.</p>
+    <div class="intro-foot">
+      <button class="switch" id="autoToggle" aria-pressed="true"><span class="knob" aria-hidden="true"></span>Recorrido automático</button>
+      <span class="proto">Prototipo · fotos y disponibilidad simuladas</span>
+    </div>
+  </div>
+</section>
+
+<header class="top" id="top">
+  <div class="bar">
+    <nav class="cats" id="cats" aria-label="Categorías de la carta"></nav>
+    <div class="top-act">
+      <button class="icon-btn" id="btnSearch" aria-label="Buscar platos" aria-expanded="false"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" id="btnFavs" aria-label="Mis favoritos"><svg style="fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-heart"/></svg><span class="count zero" id="favCount">0</span></button>
+    </div>
+  </div>
+  <div class="search-row" id="searchRow" hidden>
+    <label for="q" style="position:absolute;left:-9999px">Buscar por plato o ingrediente</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Plato o ingrediente: salmón, quinua…" enterkeyhint="search">
+    <button class="link-btn" id="qCancel">Cancelar</button>
+  </div>
+</header>
+
+<main id="gallery" aria-live="polite"></main>
+
+<button class="fav-cta hide" id="favCta"><svg><use href="#i-heart"/></svg><span id="favCtaTxt">Ver favoritos</span></button>
+<button class="fab" id="fab" aria-label="Abrir a Kenji, tu anfitrión"></button>
+<div class="toast hide" id="toast" role="status"><span id="toastTxt">Añadido a favoritos</span><button id="toastAct">Ver favoritos</button></div>
+
+<div class="layer" id="detail" role="dialog" aria-modal="true" aria-label="Detalle del plato"></div>
+<div class="layer" id="favs" role="dialog" aria-modal="true" aria-label="Mis favoritos"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"></div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Kenji, anfitrión gastronómico">
+  <div class="s-top" id="sTop">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="s-head">
+      <span id="sAvatar"></span>
+      <div class="who"><b>Kenji</b><span>Tu guía gastronómico en Jirka Nikkei</span></div>
+      <button class="icon-btn" id="sClose" aria-label="Cerrar Kenji"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="s-body" id="sBody"></div>
+</section>
+
+<script>
+(function(){
+"use strict";
+/* ===== Datos: proyección pública de menu.json (sin notas internas) ===== */
+const CATS = __CATS__;
+const DISHES = __DISHES__;
+/* Prototipo: la semilla real tiene disponibilidad null. Aquí se simula publicada y disponible,
+   con un plato agotado para mostrar el estado. No usar en producción. */
+const DEMO_SOLD_OUT = ["sudado-pescado"];
+DISHES.forEach(d => { d.pub = true; d.av = !DEMO_SOLD_OUT.includes(d.id); });
+
+const $ = s => document.querySelector(s);
+const byId = Object.fromEntries(DISHES.map(d => [d.id, d]));
+const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = p => "S/ " + p;
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const store = {
+  get(k, f){ try { const v = sessionStorage.getItem(k); return v == null ? f : JSON.parse(v); } catch(e){ return f; } },
+  set(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const freshK = () => ({ step:"modes", mode:null, answers:{}, qi:0, excluded:[], results:[], status:null, hasMore:false });
+const S = {
+  cat: "all", q: "",
+  favs: store.get("jk.favs", []).filter(id => byId[id]),
+  auto: store.get("jk.auto", !reduced),
+  k: Object.assign(freshK(), store.get("jk.kenji", {})),
+  detail: null, kenjiOpen: false
+};
+
+/* ===== Portadas neutras (sin fotos reales todavía) ===== */
+const TONE = {
+  makis:["193,31,49","143,173,191"], autor:["150,76,51","193,31,49"], ramen:["150,76,51","250,247,240"],
+  oshokuji:["193,31,49","150,76,51"], teba:["150,76,51","193,31,49"], poke:["143,173,191","150,76,51"],
+  yakimeshi:["150,76,51","143,173,191"], nigiris:["143,173,191","193,31,49"], sashimi:["143,173,191","250,247,240"],
+  "age-mono":["150,76,51","250,247,240"], postres:["193,31,49","143,173,191"], "peru-ryori":["193,31,49","143,173,191"]
+};
+function coverStyle(d, v){
+  v = v || 0; const t = TONE[d.c] || TONE.makis;
+  return `--ta:${t[0]};--tb:${t[1]};--lx:${[68,28,52][v%3]}%;--ly:${[28,38,22][v%3]}%`;
+}
+const HEART = `<span class="hb"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span>`;
+
+/* ===== Kenji: mascota SVG ===== */
+let kid = 0;
+/* Kenji V1.0 (lámina conceptual): cuerpo blanco cálido, capucha y aletas rojas, acabado mate.
+   Caras por estado: reposo/recomendando = ojos felices; saludo = ojos abiertos y sonrisa; pensando = mirada curiosa. */
+function kenjiSVG(){
+  const u = "k" + (++kid);
+  return `<svg class="kenji" viewBox="0 0 140 112" aria-hidden="true"><defs>
+  <radialGradient id="${u}b" cx="64%" cy="36%" r="72%"><stop offset="0" stop-color="#FFFAF3"/><stop offset=".62" stop-color="#F5EADC"/><stop offset="1" stop-color="#DFCAB5"/></radialGradient>
+  <linearGradient id="${u}r" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#DE2C3D"/><stop offset="1" stop-color="#AE1828"/></linearGradient>
+  <clipPath id="${u}c"><ellipse cx="84" cy="58" rx="44" ry="38"/></clipPath>
+  <clipPath id="${u}m"><path d="M100 64 Q109 77 118 64 Z"/></clipPath></defs>
+  <ellipse class="k-shadow" cx="84" cy="108" rx="30" ry="3.2" fill="#000" opacity=".12"/>
+  <g class="k-all">
+   <g class="k-tail">
+    <path d="M44 55 C34 40 20 31 4 30 C11 42 15 51 19 58 C15 65 11 75 4 87 C20 86 34 76 44 62 Z" fill="url(#${u}b)"/>
+    <path d="M44 56 C36 50 28 50 19 58 C28 66 36 66 44 61 Z" fill="url(#${u}r)"/>
+    <path d="M4 30 C9 36 12 41 14 46 C10 41 7 37 4 30Z M4 87 C9 81 12 76 14 71 C10 76 7 80 4 87Z" fill="#C11F31" opacity=".85"/>
+   </g>
+   <path d="M64 25 C68 11 84 4 100 8 C90 12 86 18 85 23 Z" fill="url(#${u}r)"/>
+   <ellipse cx="84" cy="58" rx="44" ry="38" fill="url(#${u}b)"/>
+   <g clip-path="url(#${u}c)"><path d="M36 14 L122 14 C106 22 95 33 91 47 C76 43 58 50 40 68 L36 68 Z" fill="url(#${u}r)"/></g>
+   <path class="k-fin" d="M82 70 C71 78 69 92 75 101 C86 97 94 87 93 76 Z" fill="url(#${u}b)" stroke="#E2CDB7" stroke-width="1"/>
+   <path d="M97 91 C95 101 99 107 106 107 C108 100 106 95 103 89 Z" fill="url(#${u}r)"/>
+   <g class="k-happy" fill="none" stroke="#141414" stroke-linecap="round"><path d="M95 51 q6 -7.5 12 0" stroke-width="3.6"/><path d="M116 48 q4 -5.5 8 0" stroke-width="3"/></g>
+   <g class="k-open"><circle cx="101" cy="48" r="5.2" fill="#141414"/><circle cx="102.9" cy="46.1" r="1.7" fill="#fff"/><circle cx="120" cy="46" r="3.9" fill="#141414"/><circle cx="121.3" cy="44.6" r="1.3" fill="#fff"/></g>
+   <g class="k-smile"><path d="M100 64 Q109 77 118 64 Z" fill="#7A1220"/><g clip-path="url(#${u}m)"><ellipse cx="110" cy="74" rx="7" ry="4.6" fill="#E65A6B"/></g></g>
+   <ellipse class="k-o" cx="111" cy="66" rx="2.4" ry="3" fill="#7A1220"/>
+  </g></svg>`;
+}
+
+/* ===== Cabecera y categorías ===== */
+function renderCats(){
+  const items = [{id:"all", n:"Todo"}].concat(CATS);
+  $("#cats").innerHTML = items.map(c =>
+    `<button class="chip" data-cat="${c.id}" aria-pressed="${!S.q && S.cat===c.id}">${esc(c.n)}</button>`).join("");
+}
+function setCat(id){
+  S.cat = id; S.q = ""; $("#q").value = "";
+  renderCats(); renderGallery();
+  const chip = document.querySelector(`.chip[data-cat="${id}"]`);
+  if (chip) chip.scrollIntoView({inline:"center", block:"nearest", behavior: reduced ? "auto" : "smooth"});
+  const g = $("#gallery"); const y = g.getBoundingClientRect().top + scrollY - $("#top").offsetHeight;
+  if (scrollY > y) scrollTo({top:y, behavior:"auto"});
+}
+
+/* ===== Galería editorial asimétrica ===== */
+const AR = ["4/5.4","4/4.5","4/5","4/4.3","4/5.6","4/4.8"];
+function ncols(){ return innerWidth >= 900 ? 3 : 2; }
+function cardHTML(d, ar, wide){
+  const fav = S.favs.includes(d.id);
+  return `<article class="card${wide ? " wide" : ""}${d.av ? "" : " out"}">
+    <button class="card-open" data-open="${d.id}" aria-label="${esc(d.n)}, ${money(d.p)}${d.av ? "" : ", agotado"}">
+      <span class="cover" style="${coverStyle(d)};aspect-ratio:${ar}"><span class="plate"></span><span class="ph-tag">Foto pendiente</span></span>
+      <span class="card-meta"><span class="card-name">${esc(d.n)}</span><span class="price">${money(d.p)}</span></span>
+    </button>
+    ${d.av ? "" : `<span class="badge">Agotado</span>`}
+    <button class="heart" data-fav="${d.id}" aria-pressed="${fav}" aria-label="${fav ? "Quitar de" : "Guardar en"} favoritos: ${esc(d.n)}">${HEART}</button>
+  </article>`;
+}
+function masonry(list){
+  const n = ncols(); let html = "", i = 0, k = 0;
+  while (i < list.length){
+    if (list.length - i >= 3 || i === 0){ html += `<div class="row-wide">${cardHTML(list[i], "16/10", true)}</div>`; i++; }
+    const chunk = list.slice(i, i + 6); i += chunk.length;
+    if (!chunk.length) break;
+    const h = Array(n).fill(0), cols = Array(n).fill("");
+    chunk.forEach(d => {
+      const ar = AR[k++ % AR.length]; const [w, hh] = ar.split("/").map(Number);
+      const c = h.indexOf(Math.min.apply(null, h)); h[c] += hh / w; cols[c] += cardHTML(d, ar, false);
+    });
+    html += `<div class="cols" style="--n:${n}">${cols.map(c => `<div class="col">${c}</div>`).join("")}</div>`;
+  }
+  return html;
+}
+function search(q){
+  const t = norm(q.trim()); if (!t) return [];
+  return DISHES.filter(d => d.pub && (norm(d.n).includes(t) || d.i.some(x => norm(x).includes(t)) || norm(catById[d.c].n).includes(t)));
+}
+function renderGallery(){
+  let html = "";
+  if (S.q.trim()){
+    const res = search(S.q);
+    html += `<section class="sec"><header class="sec-h"><h2>Resultados</h2><p class="sec-sub"><span class="num">${res.length}</span> ${res.length === 1 ? "plato" : "platos"} para «${esc(S.q.trim())}»</p></header>`;
+    html += res.length ? masonry(res) : `<div class="empty"><p>No encontramos platos con «${esc(S.q.trim())}». Prueba con otro ingrediente:</p>
+      <div class="chips">${["salmón","langostino","quinua","pollo","maki"].map(x => `<button class="chip" data-try="${x}">${x}</button>`).join("")}</div>
+      <button class="btn btn-dark" data-kenji>Pedir una sugerencia a Kenji</button></div>`;
+    html += `</section>`;
+  } else {
+    const cats = S.cat === "all" ? CATS : [catById[S.cat]];
+    cats.forEach(c => {
+      const list = DISHES.filter(d => d.c === c.id && d.pub);
+      html += `<section class="sec" id="sec-${c.id}"><header class="sec-h"><h2>${esc(c.n)}</h2>
+        <p class="sec-sub">${c.s ? esc(c.s) + " · " : ""}<span class="num">${list.length}</span> platos${c.pc ? ` · ${c.pc} piezas c/u` : ""}</p></header>${masonry(list)}</section>`;
+    });
+    html += `<p class="end">${S.cat === "all" ? "Llegaste al final de la carta." : "Eso es todo en " + esc(catById[S.cat].n) + "."} Cuando elijas, nuestro personal toma tu pedido.</p>`;
+  }
+  $("#gallery").innerHTML = html;
+}
+
+/* ===== Favoritos ===== */
+function toggleFav(id){
+  const i = S.favs.indexOf(id); const added = i < 0;
+  if (added) S.favs.push(id); else S.favs.splice(i, 1);
+  store.set("jk.favs", S.favs);
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => {
+    b.setAttribute("aria-pressed", added);
+    const d = byId[id];
+    if (b.classList.contains("save-btn")) b.querySelector("span").textContent = added ? "Guardado en favoritos" : "Guardar en favoritos";
+    else b.setAttribute("aria-label", `${added ? "Quitar de" : "Guardar en"} favoritos: ${d.n}`);
+  });
+  syncFavUI(true);
+  if ($("#favs").classList.contains("open")) renderFavs();
+  if (added) toast("Añadido a favoritos", "Ver favoritos");
+}
+function syncFavUI(bump){
+  const n = S.favs.length, c = $("#favCount");
+  c.textContent = n; c.classList.toggle("zero", n === 0);
+  if (bump && n){ c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+  $("#btnFavs").setAttribute("aria-label", `Mis favoritos (${n})`);
+  $("#favCtaTxt").textContent = `Ver favoritos (${n})`;
+  updateFloating();
+}
+function renderFavs(){
+  const list = S.favs.map(id => byId[id]).filter(Boolean);
+  $("#favs").innerHTML = `<div class="f-head"><button class="icon-btn" data-close-favs aria-label="Volver a la carta"><svg><use href="#i-back"/></svg></button><h1>Mis favoritos</h1></div>
+  <div class="f-body">
+    <p class="f-intro">Guarda los platos que te interesan. Realiza tu pedido con nuestro personal.</p>
+    ${list.length ? `<ul class="f-list">${list.map(d => `<li class="f-item">
+        <button class="f-thumb" data-open="${d.id}" aria-label="Ver ${esc(d.n)}"><span class="cover" style="${coverStyle(d,1)}"><span class="plate"></span></span></button>
+        <div class="f-txt"><button class="f-name" data-open="${d.id}">${esc(d.n)}</button><p class="f-desc">${esc(d.d)}</p>${d.av ? "" : `<p class="note" style="color:var(--rojo)">Agotado por hoy</p>`}</div>
+        <button class="f-rm" data-fav="${d.id}" aria-pressed="true" aria-label="Quitar ${esc(d.n)} de favoritos">Quitar</button></li>`).join("")}</ul>`
+      : `<div class="empty"><p>Aún no guardas platos. Toca el corazón de los que te llamen la atención y los tendrás aquí mientras decides.</p><button class="btn btn-dark" data-close-favs>Explorar la carta</button></div>`}
+    <p class="f-flag">Esta sección no genera pedidos.</p>
+  </div>`;
+}
+
+/* ===== Detalle del plato ===== */
+const FLAV = {salado:"Salado", dulce:"Dulce", dulce_sutil:"Toque dulce", agridulce:"Agridulce", acido:"Ácido", citrico:"Cítrico", ahumado:"Ahumado", umami:"Umami", ligero:"Ligero", refrescante:"Refrescante"};
+const SPICE = {ninguno:"Sin picante", suave:"Picante suave", medio:"Picante medio", intenso:"Picante intenso"};
+function profileTags(d){
+  const t = d.f.map(f => FLAV[f] || f).concat(d.t.map(x => x[0].toUpperCase() + x.slice(1)));
+  if (d.s) t.push(SPICE[d.s]);
+  if (d.pc) t.push((d.pa ? "Aprox. " : "") + d.pc + " piezas");
+  if (d.sv === "dos") t.push("Porción para dos");
+  return t;
+}
+function kenjiTip(d){
+  const c = catById[d.c], tips = [];
+  if (d.sv === "dos") tips.push("Está pensado para dos personas; una buena forma de empezar juntos.");
+  else if (d.sh === true) tips.push("Se presta para compartir en la mesa.");
+  if (d.dt === "vegano_base" || d.dt === "vegetariano_base") tips.push(`Su preparación base es ${d.dt === "vegano_base" ? "vegana" : "vegetariana"}. Confirma las salsas con nuestro personal.`);
+  if (c.ts && c.ts.length && d.dt == null) tips.push(`Se acompaña con ${c.ts.join(", ").replace(/, ([^,]*)$/, " y $1")}, que se sirven aparte.`);
+  if (d.w === true) tips.push("Lleva wasabi.");
+  return tips.slice(0, 2).join(" ");
+}
+function openDetail(id){
+  const d = byId[id]; if (!d) return; S.detail = id;
+  const c = catById[d.c], fav = S.favs.includes(id), prof = profileTags(d), tip = kenjiTip(d);
+  $("#detail").innerHTML = `<div class="d-media">
+    <div class="d-track" id="dTrack">${[0,1,2].map(v => `<div class="d-slide cover" style="${coverStyle(d,v)}" role="img" aria-label="Foto ${v+1} de 3 de ${esc(d.n)} (pendiente)"><span class="plate"></span><span class="ph-tag">Foto ${v+1} de 3 · pendiente</span></div>`).join("")}</div>
+    <div class="d-dots" id="dDots">${[0,1,2].map(v => `<span class="${v ? "" : "on"}"></span>`).join("")}</div>
+    <button class="float-btn d-back" data-close-detail aria-label="Volver"><svg><use href="#i-back"/></svg></button>
+    <button class="float-btn d-zoom" data-zoom aria-label="Ampliar foto"><svg><use href="#i-expand"/></svg></button>
+  </div>
+  <div class="d-body">
+    <div class="d-head">
+      <p class="eyebrow">${esc(c.n)}${c.s ? " · " + esc(c.s) : ""}</p>
+      <div class="d-title"><h1>${esc(d.n)}</h1><span class="price">${money(d.p)}</span></div>
+      <p class="avail ${d.av ? "ok" : "out"}">${d.av ? "Disponible hoy" : "Agotado por hoy"}</p>
+    </div>
+    <p class="d-desc">${esc(d.d)}</p>
+    <div><h2 class="lbl">Ingredientes principales</h2><ul class="tags">${d.i.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    ${prof.length ? `<div><h2 class="lbl">Perfil</h2><ul class="tags prof">${prof.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${tip ? `<div class="k-tip st-reco">${kenjiSVG()}<div><strong>Kenji</strong><p>${esc(tip)}</p></div></div>` : ""}
+    <button class="save-btn" data-fav="${d.id}" aria-pressed="${fav}"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>${fav ? "Guardado en favoritos" : "Guardar en favoritos"}</span></button>
+    <p class="note"><b>¿Alergias o restricciones?</b> Nuestro personal puede confirmar los ingredientes y la preparación antes de que pidas.</p>
+  </div>`;
+  openLayer("#detail");
+  const tr = $("#dTrack");
+  tr.addEventListener("scroll", () => {
+    const i = Math.round(tr.scrollLeft / tr.clientWidth);
+    document.querySelectorAll("#dDots span").forEach((s, j) => s.classList.toggle("on", i === j));
+  }, {passive:true});
+}
+
+/* ===== Capas ===== */
+const openLayers = [];
+function openLayer(sel){
+  const el = $(sel); el.scrollTop = 0; el.classList.add("open");
+  if (!openLayers.includes(sel)) openLayers.push(sel);
+  document.body.classList.add("lock"); stopAuto(); updateFloating();
+  setTimeout(() => { const f = el.querySelector("button"); f && f.focus({preventScroll:true}); }, 60);
+}
+function closeLayer(sel){
+  $(sel).classList.remove("open");
+  const i = openLayers.indexOf(sel); if (i >= 0) openLayers.splice(i, 1);
+  if (sel === "#detail") S.detail = null;
+  if (!openLayers.length && !S.kenjiOpen) document.body.classList.remove("lock");
+  updateFloating(); armIdle();
+}
+function updateFloating(){
+  const inDetail = openLayers.includes("#detail") || openLayers.includes("#lightbox");
+  const inFavs = openLayers.includes("#favs");
+  $("#fab").classList.toggle("hide", inDetail || S.kenjiOpen);
+  $("#favCta").classList.toggle("hide", !S.favs.length || inDetail || inFavs || S.kenjiOpen);
+}
+
+/* ===== Aviso temporal ===== */
+let toastT;
+function toast(txt, act){
+  $("#toastTxt").textContent = txt; $("#toastAct").hidden = !act;
+  $("#toast").classList.remove("hide"); clearTimeout(toastT);
+  toastT = setTimeout(() => $("#toast").classList.add("hide"), 3000);
+}
+
+/* ===== Recorrido automático (PUB-05) ===== */
+let idleT = null, raf = null, autoOn = false, acc = 0, lastTs = null;
+const SPEED = 0.022; // px por ms ≈ 22 px/s
+function canAuto(){
+  return S.auto && !reduced && !openLayers.length && !S.kenjiOpen && document.visibilityState === "visible" && document.activeElement !== $("#q");
+}
+function armIdle(){ stopAuto(); clearTimeout(idleT); if (S.auto && !reduced) idleT = setTimeout(startAuto, 5000); }
+function startAuto(){ if (!canAuto()) return; autoOn = true; lastTs = null; acc = 0; raf = requestAnimationFrame(step); }
+function stopAuto(){ autoOn = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+function step(ts){
+  if (!autoOn) return;
+  if (!canAuto()) return stopAuto();
+  if (lastTs != null){ acc += (ts - lastTs) * SPEED; const w = Math.floor(acc); if (w >= 1){ acc -= w; scrollBy(0, w); } }
+  lastTs = ts;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return stopAuto();
+  raf = requestAnimationFrame(step);
+}
+["pointerdown","touchstart","wheel","keydown"].forEach(ev => addEventListener(ev, armIdle, {passive:true}));
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" ? armIdle() : stopAuto());
+function renderAuto(){
+  const b = $("#autoToggle"); b.setAttribute("aria-pressed", S.auto && !reduced);
+  if (reduced){ b.disabled = true; b.title = "Desactivado por tu preferencia de movimiento reducido"; }
+}
+
+/* ===== Kenji: motor de reglas (KENJI_LOGIC §5, ejecutado aquí solo para el prototipo) ===== */
+const GROUPS = {
+  pescado:["salmon","atun","corvina","trucha","pejerrey","pescado_no_especificado"],
+  mariscos:["langostino","pulpo","cangrejo","calamar","conchas"], pollo:["pollo"], rescerdo:["res","cerdo"]
+};
+const SALTY = d => d.co === "salado" || d.co === "entrada";
+function protOk(d, g){
+  if (!g || g === "any") return true;
+  if (g === "vegetal" || g === "vegetariano") return d.dt === "vegano_base" || d.dt === "vegetariano_base";
+  if (g === "vegano") return d.dt === "vegano_base";
+  return d.pr.some(p => GROUPS[g].includes(p));
+}
+function m2match(d, k){
+  if (k === "autor") return d.c === "autor";
+  if (k === "regional") return d.tg.includes("regional");
+  if (k === "fusion") return d.tg.includes("fusion") || d.st === "fusion";
+  if (k === "japones") return d.st === "japones";
+  return true;
+}
+const M4_PICAR = ["age-mono","sashimi","teba","makis"];
+const M5 = { empezar:["age-mono","sashimi","nigiris"], fondo:["oshokuji","ramen","yakimeshi","poke","peru-ryori"], makis:["makis","nigiris"], postre:["postres"] };
+function candidates(mode, a){
+  let L = DISHES.filter(d => d.pub === true && d.av === true);
+  if (mode === "m1"){
+    L = L.filter(d => protOk(d, a.protein));
+    if (a.profile === "sweet"){ if (a.course === "postre") L = L.filter(d => d.co === "postre"); else if (a.course === "salado") L = L.filter(SALTY); }
+    else L = L.filter(d => d.co !== "postre");
+  } else if (mode === "m2"){
+    if (a.disc && a.disc !== "any") L = L.filter(d => m2match(d, a.disc));
+    if (a.course === "salado") L = L.filter(SALTY); else if (a.course === "postre") L = L.filter(d => d.co === "postre");
+  } else if (mode === "m3"){
+    L = L.filter(d => protOk(d, a.protein));
+    if (a.spice === "ninguno") L = L.filter(d => d.s === "ninguno" && d.w !== true);
+    else if (a.spice && a.spice !== "any") L = L.filter(d => d.s === a.spice);
+  } else if (mode === "m4"){
+    L = L.filter(d => d.sh === true || (d.c === "makis" && d.pc === 10));
+    if (a.kind === "picar") L = L.filter(d => M4_PICAR.includes(d.c) || d.id === "piqueo-de-fronteras");
+    else if (a.kind === "experiencia") L = L.filter(d => d.co !== "postre" && ((d.c === "autor" && d.sh === true) || d.tg.length));
+    else if (a.kind === "postre") L = L.filter(d => d.co === "postre" && d.sh === true);
+  } else if (mode === "m5"){
+    if (a.what && M5[a.what]) L = L.filter(d => M5[a.what].includes(d.c));
+  }
+  return L;
+}
+const PROF = {
+  light:{f:["ligero","refrescante"]}, crunch:{t:["crocante"]}, bold:{f:["umami","ahumado"], t:["consistente"]},
+  sweet:{f:["dulce"], partial:["dulce_sutil"]},
+  salado:{f:["salado"]}, dulce:{f:["dulce"], partial:["dulce_sutil"]}, agridulce:{f:["agridulce"]}, acido:{f:["acido","citrico"]},
+  ahumado:{f:["ahumado"]}, umami:{f:["umami"]}, crocante:{t:["crocante"]}, ligero:{f:["ligero","refrescante"]}
+};
+const FLW = {salado:"salado", dulce:"dulce", agridulce:"agridulce", acido:"ácido", citrico:"cítrico", ahumado:"ahumado", umami:"umami", ligero:"ligero", refrescante:"refrescante"};
+function profileScore(d, key){
+  const P = PROF[key]; let s = 0, why = null; if (!P) return {s, why};
+  if (P.f){
+    const hit = P.f.find(x => d.f.includes(x));
+    if (hit){ s += 40; why = `Tiene un sabor ${FLW[hit]}.`; }
+    else if (P.partial && P.partial.some(x => d.f.includes(x))){ s += 15; why = "Sabor salado con un toque dulce."; }
+    else { const ih = P.f.find(x => d.iF.includes(x)); if (ih){ s += 8; why = `Por sus ingredientes, podría resultarte ${FLW[ih]}.`; } }
+  }
+  if (P.t){
+    const hit = P.t.find(x => d.t.includes(x));
+    if (hit){ s += 20; why = why || `Tiene una textura ${hit}.`; }
+    else { const ih = P.t.find(x => d.iT.includes(x)); if (ih && !why){ s += 8; why = `Por su preparación, suele resultar ${ih}.`; } }
+  }
+  return {s, why};
+}
+const REGIONAL = ["cushuro","quinua","trucha","tumbo","pejerrey","choclo","camote"];
+function m2why(d, k){
+  if (k === "autor") return `Una creación de Jirka. ${d.d}`;
+  if (k === "regional"){ const r = REGIONAL.filter(w => d.i.some(x => norm(x).includes(w))); return r.length ? `Con identidad regional: lleva ${r.slice(0,2).join(" y ")}.` : `Con identidad regional. ${d.d}`; }
+  if (k === "fusion") return `Fusión peruano-japonesa. ${d.d}`;
+  return `De estilo japonés. ${d.d}`;
+}
+function scoreDish(d, mode, a){
+  let s = 0; const why = [];
+  const prof = mode === "m1" ? a.profile : mode === "m3" ? a.taste : null;
+  if (prof && prof !== "any"){ const r = profileScore(d, prof); s += r.s; if (r.why) why.push(r.why); }
+  if (mode === "m3"){
+    if (["suave","medio","intenso"].includes(a.spice) && d.s === a.spice){ s += 30; why.push(`Picante ${a.spice}, según la cocina.`); }
+    if (a.spice === "ninguno") why.push("Sin picante en su preparación.");
+  }
+  if (mode === "m2"){
+    const k = a.disc && a.disc !== "any" ? a.disc : (d.c === "autor" ? "autor" : d.tg.includes("regional") ? "regional" : (d.tg.includes("fusion") || d.st === "fusion") ? "fusion" : d.st === "japones" ? "japones" : null);
+    if (a.disc && a.disc !== "any") s += 25;
+    if (k) why.push(m2why(d, k));
+  }
+  if (mode === "m4"){
+    if (a.people === "2" && d.sv === "dos"){ s += 20; why.push("Porción pensada para dos personas."); }
+    else if (d.sh === true && d.c !== "makis"){ why.push(d.pc ? `Confirmado para compartir; trae ${d.pc} piezas.` : "Confirmado para compartir."); }
+    else if (d.c === "makis") why.push("Sus 10 piezas se prestan para degustar entre varios.");
+    if (d.sh === true && d.c !== "makis") s += 10;
+  }
+  if (!why.length){
+    if ((mode === "m1" || mode === "m3") && a.protein && a.protein !== "any") why.push(`Otra opción con el ingrediente que elegiste. ${d.d}`);
+    else why.push(d.d);
+  }
+  return {d, s, why: why.slice(0, 2).join(" ")};
+}
+function sortStable(arr){
+  return arr.sort((x, y) => (y.s - x.s) || ((y.d.feat === true) - (x.d.feat === true)) || (catById[x.d.c].o - catById[y.d.c].o) || (x.d.id < y.d.id ? -1 : 1));
+}
+function pickDiverse(rem, n, out){
+  out = out || []; const used = new Set(out.map(x => x.d.c));
+  while (out.length < n && rem.length){
+    let idx = 0; const best = rem[0];
+    if (used.has(best.d.c)){ const alt = rem.findIndex(x => !used.has(x.d.c) && best.s - x.s <= 10); if (alt > 0) idx = alt; }
+    const x = rem.splice(idx, 1)[0]; out.push(x); used.add(x.d.c);
+  }
+  return out;
+}
+function recommend(mode, a, excluded){
+  const ex = new Set(excluded || []);
+  const pool = candidates(mode, a).filter(d => !ex.has(d.id));
+  if (!pool.length) return {status:"empty", results:[], hasMore:false};
+  const sc = sortStable(pool.map(d => scoreDish(d, mode, a)));
+  let out = [];
+  if (mode === "m2" && (!a.disc || a.disc === "any")){
+    const groups = [d => d.c === "autor", d => d.tg.includes("regional") || d.tg.includes("fusion") || d.st === "fusion", d => d.st === "japones"];
+    groups.forEach(g => { const i = sc.findIndex(x => g(x.d) && !out.includes(x) && !out.some(o => o.d.c === x.d.c)); if (i >= 0 && out.length < 3) out.push(sc.splice(i, 1)[0]); });
+  }
+  out = pickDiverse(sc, 3, out);
+  return {status:"ok", results: out.map(x => ({id:x.d.id, why:x.why})), hasMore: sc.length > 0};
+}
+
+/* ===== Kenji: preguntas y modalidades (KENJI_LOGIC §4) ===== */
+const Q = {
+  m1_profile:{k:"profile", t:"¿Qué te provoca hoy?", o:[["light","Fresco o ligero"],["crunch","Crocante"],["bold","Un sabor intenso o consistente"],["sweet","Dulce"],["any","Sorpréndeme"]]},
+  m1_protein:{k:"protein", t:"¿Qué ingrediente prefieres?", o:[["pescado","Pescado"],["mariscos","Mariscos"],["pollo","Pollo"],["rescerdo","Res o cerdo"],["vegetal","Opciones vegetales"],["any","Me da igual"]]},
+  m1_course:{k:"course", t:"¿Buscas un postre o un plato salado con toque dulce?", o:[["postre","Postre"],["salado","Salado"],["any","Me da igual"]]},
+  m2_disc:{k:"disc", t:"¿Qué te gustaría descubrir?", o:[["autor","Creaciones de Jirka"],["regional","Sabores con identidad regional"],["fusion","Fusión peruano-japonesa"],["japones","Estilo japonés"],["any","Sorpréndeme"]]},
+  m2_course:{k:"course", t:"¿Qué tipo de experiencia prefieres?", o:[["salado","Algo salado"],["postre","Un postre"],["any","Me da igual"]]},
+  m3_protein:{k:"protein", t:"¿Qué ingrediente te gusta más?", o:[["pescado","Pescado"],["mariscos","Mariscos"],["pollo","Pollo"],["rescerdo","Res o cerdo"],["vegetariano","Opciones vegetarianas"],["vegano","Opciones veganas"],["any","Me da igual"]]},
+  m3_taste:{k:"taste", t:"¿Qué sabor o textura disfrutas?", o:[["salado","Salado"],["dulce","Dulce"],["agridulce","Agridulce"],["acido","Ácido o cítrico"],["ahumado","Ahumado"],["umami","Umami"],["crocante","Crocante"],["ligero","Ligero o refrescante"],["any","Me da igual"]]},
+  m3_spice:{k:"spice", t:"¿Cómo prefieres el picante?", o:[["ninguno","Sin picante"],["suave","Suave"],["medio","Medio"],["intenso","Intenso"],["any","Me da igual"]]},
+  m4_people:{k:"people", t:"¿Con cuántas personas compartirás?", o:[["2","2 personas"],["3","3 o más"],["any","Me da igual"]]},
+  m4_kind:{k:"kind", t:"¿Qué les gustaría compartir?", o:[["picar","Algo para picar"],["experiencia","Una experiencia diferente"],["postre","Un postre"],["any","Me da igual"]]},
+  m5_what:{k:"what", t:"¿Qué buscas?", o:[["empezar","Algo para empezar"],["fondo","Un plato de fondo"],["makis","Makis o sushi"],["postre","Un postre"],["any","Sorpréndeme"]]}
+};
+const MODES = [
+  {id:"m1", t:"Recomiéndame algo", s:"Si no sabes qué pedir. Dos preguntas y listo", intro:"Para hoy te sugiero", qs:a => [Q.m1_profile, a.profile === "sweet" ? Q.m1_course : Q.m1_protein]},
+  {id:"m2", t:"Quiero probar algo nuevo", s:"Creaciones de Jirka y sabores con identidad regional", intro:"Para descubrir Jirka", qs:() => [Q.m2_disc, Q.m2_course]},
+  {id:"m3", t:"Según mis gustos", s:"Elige ingrediente, sabor y picante", intro:"Según lo que te gusta", qs:() => [Q.m3_protein, Q.m3_taste, Q.m3_spice]},
+  {id:"m4", t:"Para compartir", s:"Ideas para poner al centro de la mesa", intro:"Para compartir en la mesa", qs:() => [Q.m4_people, Q.m4_kind]},
+  {id:"m5", t:"Algo rápido", s:"Una sola pregunta", intro:"Aquí tienes", qs:() => [Q.m5_what]}
+];
+const modeOf = id => MODES.find(m => m.id === id);
+function optionViable(mode, ans, q, v){
+  if (v === "any") return true;
+  const a = Object.assign({}, ans, {[q.k]: v});
+  const c = candidates(mode, a); if (!c.length) return false;
+  if (q.k === "profile" || q.k === "taste") return c.some(d => profileScore(d, v).s > 0);
+  return true;
+}
+function viableOpts(K, q){ return q.o.filter(([v]) => optionViable(K.mode, K.answers, q, v)); }
+function saveK(){ store.set("jk.kenji", S.k); }
+function settle(){
+  const K = S.k, qs = modeOf(K.mode).qs(K.answers);
+  while (K.qi < qs.length){
+    const q = qs[K.qi];
+    if (viableOpts(K, q).filter(([v]) => v !== "any").length === 0){ K.answers[q.k] = "any"; K.qi++; continue; }
+    break;
+  }
+  if (K.qi >= qs.length){ K.excluded = []; runRec(); } else K.step = "q";
+}
+function runRec(){
+  const K = S.k, r = recommend(K.mode, K.answers, K.excluded);
+  K.results = r.results; K.status = r.status; K.hasMore = r.hasMore; K.step = "results";
+}
+function kStart(mode){ S.k = Object.assign(freshK(), {mode, step:"q"}); settle(); saveK(); renderKenji(); }
+function kAnswer(v){
+  const K = S.k, qs = modeOf(K.mode).qs(K.answers), q = qs[K.qi];
+  const keep = qs.slice(0, K.qi).map(x => x.k);
+  Object.keys(K.answers).forEach(k => { if (!keep.includes(k)) delete K.answers[k]; });
+  K.answers[q.k] = v; K.qi++; settle(); saveK(); renderKenji();
+}
+function kBack(){
+  const K = S.k;
+  if (K.step === "results"){ K.qi = modeOf(K.mode).qs(K.answers).length; }
+  K.qi--;
+  while (K.qi >= 0){
+    const q = modeOf(K.mode).qs(K.answers)[K.qi];
+    if (viableOpts(K, q).filter(([v]) => v !== "any").length) break;
+    K.qi--;
+  }
+  if (K.qi < 0){ S.k = freshK(); } else K.step = "q";
+  saveK(); renderKenji();
+}
+function kMore(){
+  const K = S.k; K.excluded = K.excluded.concat(K.results.map(r => r.id));
+  const r = recommend(K.mode, K.answers, K.excluded);
+  if (r.status === "empty"){ K.status = "exhausted"; K.results = []; K.hasMore = false; }
+  else { K.results = r.results; K.status = "ok"; K.hasMore = r.hasMore; }
+  saveK(); renderKenji(); $("#sBody").scrollTop = 0;
+}
+function kReset(){ S.k = freshK(); saveK(); renderKenji(); }
+
+function renderKenji(){
+  const K = S.k, body = $("#sBody");
+  $("#fab").className = "fab" + (K.step === "results" ? " st-reco" : K.step === "q" ? " st-think" : "") + ($("#fab").classList.contains("hide") ? " hide" : "");
+  const sheetState = K.step === "results" && K.status === "ok" ? "st-reco" : K.step === "q" ? "st-think" : "st-greet";
+  $("#sAvatar").className = sheetState;
+  let h = "";
+  if (K.step === "modes" || !K.mode){
+    h = `<div style="display:grid;gap:4px"><p class="k-say">¡Hola! Soy Kenji. ¿Qué te provoca hoy?</p><p class="note">Elige cómo quieres que te ayude.</p></div>
+    <ul class="k-modes">${MODES.map(m => `<li><button class="k-mode" data-mode="${m.id}"><div><b>${m.t}</b><span>${m.s}</span></div><svg><use href="#i-next"/></svg></button></li>`).join("")}</ul>
+    <p class="note">Solo te sugiero platos de la carta que hoy están disponibles. Cuando elijas, nuestro personal toma tu pedido.</p>`;
+  } else if (K.step === "q"){
+    const qs = modeOf(K.mode).qs(K.answers), q = qs[K.qi], opts = viableOpts(K, q);
+    const cur = K.answers[q.k];
+    h = `<div class="k-prog"><span class="num">${K.qi + 1} de ${qs.length}</span><span class="bar"><i style="width:${(K.qi + 1) / qs.length * 100}%"></i></span><span>${modeOf(K.mode).t}</span></div>
+    <p class="k-say">${q.t}</p>
+    <div class="k-opts">${opts.map(([v, l]) => `<button class="k-opt${v === "any" ? " any" : ""}" data-ans="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>
+    ${(q.k === "protein" && (K.mode === "m3" || K.mode === "m1")) ? `<p class="note">Para alergias o restricciones estrictas, consulta con nuestro personal antes de pedir.</p>` : ""}
+    <div class="k-nav"><button data-kback>← Volver</button><button data-kreset>Empezar de nuevo</button></div>`;
+  } else {
+    const veg = ["vegetal","vegetariano","vegano"].includes(K.answers.protein);
+    if (K.status === "ok"){
+      const more = K.excluded.length ? "Otras opciones para ti" : modeOf(K.mode).intro;
+      h = `<p class="k-say">${more}:</p>
+      ${veg ? `<p class="k-warn">Opciones según su preparación base. Confirma las salsas y cualquier restricción con nuestro personal.</p>` : ""}
+      ${K.answers.people === "3" ? `<p class="k-warn">Para tres o más, combina varias opciones. Nuestro personal te orienta sobre las porciones.</p>` : ""}
+      <ul class="k-res">${K.results.map(r => { const d = byId[r.id], fav = S.favs.includes(d.id); return `<li class="k-card">
+        <button class="k-thumb" data-open-k="${d.id}" aria-label="Ver ${esc(d.n)}"><span class="cover" style="${coverStyle(d,2)}"><span class="plate"></span></span></button>
+        <div class="k-info"><h3>${esc(d.n)}</h3><span class="price">${money(d.p)}</span><p class="k-why">${esc(r.why)}</p><button class="k-see" data-open-k="${d.id}">Ver plato →</button></div>
+        <button class="heart" data-fav="${d.id}" aria-pressed="${fav}" aria-label="${fav ? "Quitar de" : "Guardar en"} favoritos: ${esc(d.n)}">${HEART}</button></li>`; }).join("")}</ul>
+      <div class="k-acts">${K.hasMore ? `<button class="btn btn-dark" data-kmore>Ver otras opciones</button>` : ""}
+        <button class="btn btn-line" data-kback>Cambiar mis preferencias</button>
+        <button class="btn btn-line" data-kexplore>Explorar la carta</button></div>`;
+    } else if (K.status === "exhausted"){
+      h = `<p class="k-say">Ya te mostré todas las opciones para esa elección.</p>
+      <div class="k-acts"><button class="btn btn-dark" data-kreset>Empezar de nuevo</button><button class="btn btn-line" data-kexplore>Explorar la carta</button></div>`;
+    } else {
+      h = `<p class="k-say">No encontré platos que coincidan con esas preferencias en este momento. ¿Quieres ajustar tu elección?</p>
+      <div class="k-acts"><button class="btn btn-dark" data-kback>Cambiar mis preferencias</button><button class="btn btn-line" data-kexplore>Explorar la carta</button></div>`;
+    }
+    h += `<div class="k-nav"><span></span><button data-kreset>Empezar de nuevo</button></div>`;
+  }
+  body.innerHTML = h;
+}
+function openKenji(){
+  hideBubble(); S.kenjiOpen = true; stopAuto();
+  renderKenji();
+  $("#scrim").classList.add("open"); $("#sheet").classList.add("open");
+  document.body.classList.add("lock"); updateFloating();
+  setTimeout(() => $("#sClose").focus({preventScroll:true}), 80);
+}
+function closeKenji(){
+  S.kenjiOpen = false; const sh = $("#sheet");
+  sh.classList.remove("open"); sh.style.transform = ""; $("#scrim").classList.remove("open");
+  if (!openLayers.length) document.body.classList.remove("lock");
+  updateFloating(); armIdle(); $("#fab").focus({preventScroll:true});
+}
+/* Deslizar hacia abajo para cerrar */
+(function(){
+  let y0 = null, dy = 0; const top = $("#sTop"), sh = $("#sheet");
+  top.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; dy = 0; sh.classList.add("drag"); }, {passive:true});
+  top.addEventListener("touchmove", e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = `translateY(${dy}px)`; }, {passive:true});
+  top.addEventListener("touchend", () => { sh.classList.remove("drag"); if (dy > 90) closeKenji(); else sh.style.transform = ""; y0 = null; });
+})();
+
+/* Saludo discreto, una vez por sesión (KEN-01) */
+let bubbleT;
+function showBubble(){
+  if (store.get("jk.greeted", false) || S.kenjiOpen) return;
+  store.set("jk.greeted", true);
+  const b = document.createElement("button"); b.className = "bubble"; b.id = "bubble";
+  b.innerHTML = `¡Hola! Soy Kenji. ¿Qué te provoca hoy?<span class="x" data-bx aria-label="Cerrar saludo">×</span>`;
+  document.body.appendChild(b);
+  $("#fab").classList.add("st-greet");
+  bubbleT = setTimeout(hideBubble, 8000);
+}
+function hideBubble(){ clearTimeout(bubbleT); const b = $("#bubble"); if (b) b.remove(); $("#fab").classList.remove("st-greet"); }
+
+/* ===== Lightbox ===== */
+function openZoom(){
+  const d = byId[S.detail]; const tr = $("#dTrack"); const v = Math.round(tr.scrollLeft / tr.clientWidth);
+  $("#lightbox").innerHTML = `<div class="cover" style="${coverStyle(d, v)}"><span class="plate"></span><span class="ph-tag" style="display:block">Foto ${v+1} de 3 · pendiente</span></div><button class="float-btn" data-close-zoom aria-label="Cerrar foto"><svg><use href="#i-close"/></svg></button>`;
+  $("#lightbox").classList.add("open"); openLayers.push("#lightbox"); updateFloating();
+}
+function closeZoom(){ $("#lightbox").classList.remove("open"); const i = openLayers.indexOf("#lightbox"); if (i >= 0) openLayers.splice(i, 1); updateFloating(); }
+
+/* ===== Eventos ===== */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  const ds = t.dataset;
+  if (ds.bx !== undefined || e.target.closest("[data-bx]")){ e.stopPropagation(); hideBubble(); return; }
+  if (t.id === "bubble"){ openKenji(); return; }
+  if (ds.fav){ e.preventDefault(); toggleFav(ds.fav); return; }
+  if (ds.open){ openDetail(ds.open); return; }
+  if (ds.openK){ closeKenji(); openDetail(ds.openK); return; }
+  if (ds.cat){ setCat(ds.cat); return; }
+  if (ds.try){ $("#q").value = ds.try; S.q = ds.try; renderCats(); renderGallery(); return; }
+  if (ds.closeDetail !== undefined){ closeLayer("#detail"); return; }
+  if (ds.closeFavs !== undefined){ closeLayer("#favs"); return; }
+  if (ds.zoom !== undefined){ openZoom(); return; }
+  if (ds.closeZoom !== undefined){ closeZoom(); return; }
+  if (ds.kenji !== undefined){ openKenji(); return; }
+  if (ds.mode){ kStart(ds.mode); return; }
+  if (ds.ans){ kAnswer(ds.ans); return; }
+  if (ds.kback !== undefined){ kBack(); return; }
+  if (ds.kreset !== undefined){ kReset(); return; }
+  if (ds.kmore !== undefined){ kMore(); return; }
+  if (ds.kexplore !== undefined){ closeKenji(); openLayers.slice().forEach(closeLayer); return; }
+  switch (t.id){
+    case "fab": openKenji(); break;
+    case "sClose": closeKenji(); break;
+    case "btnFavs": case "favCta": case "toastAct":
+      $("#toast").classList.add("hide"); if (openLayers.includes("#detail")) closeLayer("#detail");
+      renderFavs(); openLayer("#favs"); break;
+    case "btnSearch": {
+      const r = $("#searchRow"), open = r.hidden; r.hidden = !open; t.setAttribute("aria-expanded", open);
+      if (open) $("#q").focus(); else { S.q = ""; $("#q").value = ""; renderCats(); renderGallery(); }
+      break; }
+    case "qCancel": $("#searchRow").hidden = true; $("#btnSearch").setAttribute("aria-expanded", false); S.q = ""; $("#q").value = ""; renderCats(); renderGallery(); armIdle(); break;
+    case "autoToggle": S.auto = !S.auto; store.set("jk.auto", S.auto); renderAuto(); armIdle(); break;
+    case "brand": e.preventDefault(); setCat("all"); scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); break;
+  }
+});
+$("#scrim").addEventListener("click", closeKenji);
+let qT; $("#q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderCats(); renderGallery(); }, 120); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (openLayers.includes("#lightbox")) closeZoom();
+  else if (S.kenjiOpen) closeKenji();
+  else if (openLayers.length) closeLayer(openLayers[openLayers.length - 1]);
+});
+let rT, lastCols = ncols();
+addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (ncols() !== lastCols){ lastCols = ncols(); renderGallery(); } }, 150); });
+
+/* ===== Inicio ===== */
+$("#fab").innerHTML = kenjiSVG(); $("#sAvatar").innerHTML = kenjiSVG();
+renderCats(); renderGallery(); renderAuto(); syncFavUI(false);
+setTimeout(showBubble, 1400);
+armIdle();
+})();
+</script>

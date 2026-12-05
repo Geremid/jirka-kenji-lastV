@@ -1,0 +1,24 @@
+# Dependencias y builds (Next.js en fases siguientes)
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+coverage/
+
+# Secretos: nunca subir. Solo .env.example sin valores reales.
+.env
+.env.*
+!.env.example
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/
+.idea/
+
+# Vistas previas locales del prototipo
+prototipo/_preview.html
