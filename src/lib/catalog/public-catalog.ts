@@ -10,8 +10,9 @@ export async function getPublicCatalog(): Promise<PublicCatalog> {
   await connection();
   const c = await loadCatalog();
   const categories = c.categories.map(toPublicCategory).sort((a, b) => a.sort_order - b.sort_order);
+  const catById = new Map(c.categories.map((x) => [x.id, x]));
   const dishes = c.dishes.flatMap((d) => {
-    const p = toPublicDish(d);
+    const p = toPublicDish(d, catById.get(d.category_id));
     return p ? [p] : [];
   });
   return { source: c.source, categories, dishes };

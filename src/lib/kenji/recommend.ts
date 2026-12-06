@@ -200,6 +200,20 @@ function pickDiverse(rem: Scored[], n: number, out: Scored[] = []): Scored[] {
   return out;
 }
 
+/**
+ * Opciones con candidatos para la siguiente pregunta (§4: no mostrar chips sin candidatos).
+ * Las preguntas de perfil son ranking: se muestran si al menos un candidato tiene afinidad.
+ */
+export function viableOptions(dishes: Dish[], mode: ModeId, answers: Answers, key: string, options: readonly string[]): string[] {
+  return options.filter((v) => {
+    if (v === "any") return true;
+    const c = candidates(dishes, mode, { ...answers, [key]: v });
+    if (!c.length) return false;
+    if (key === "profile" || key === "taste") return c.some((d) => profileScore(d, v).score > 0);
+    return true;
+  });
+}
+
 export function recommend(
   catalog: { categories: Category[]; dishes: Dish[] },
   mode: ModeId,
