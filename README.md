@@ -10,9 +10,9 @@ Carta digital interactiva de **Jirka Restaurant Nikkei** (Huaraz, Perú), con **
 |---|---|
 | Conceptualización y especificación V1.1 | Cerrada |
 | Prototipo móvil navegable (HTML) | Listo para revisión |
-| 1 · Base tecnológica (Next.js + Supabase) | En revisión (PR #1) |
-| 2 · Web pública | En revisión (`feat/web-publica`) |
-| 3 · Administración | Pendiente |
+| 1 · Base tecnológica (Next.js + Supabase) | Fusionada |
+| 2 · Web pública | Fusionada |
+| 3 · Administración | En revisión (`feat/panel-admin`) |
 | 4 · Kenji (motor en servidor + mascota animada) | Pendiente |
 | 5 · Analítica | Pendiente |
 | 6 · Validación, piloto y lanzamiento | Pendiente |
@@ -91,3 +91,11 @@ Next.js + TypeScript, Tailwind CSS y Motion; Supabase (PostgreSQL, Auth, Storage
 ## Pendientes de negocio
 
 Vigencia de precios y disponibilidad, fotos y videos reales, animación final de Kenji, licencia web de Bahnschrift, presupuesto de alojamiento y dominio. Ver `PRD.md` §07.
+
+## Panel de administración
+
+1. Ejecuta `supabase/migrations/0002_permisos_api.sql` en el SQL Editor (permisos de la API).
+2. Agrega `SUPABASE_ANON_KEY` (Publishable key) a `.env.local`.
+3. Crea el usuario en Supabase → Authentication → Add user (con «Auto Confirm User»).
+4. Dale rol: `npm run admin:add -- correo@ejemplo.com owner` (`owner`, `editor` o `viewer`).
+5. Entra en `/admin`: publica, marca agotados y cambia precios. Cada cambio queda en `audit_log`.
