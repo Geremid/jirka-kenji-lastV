@@ -25,7 +25,7 @@ async function DishDetail({ params }: { params: PageProps<"/plato/[id]">["params
 
   return (
     <article>
-      <DishMedia categoryId={dish.category_id} name={dish.name} />
+      <DishMedia categoryId={dish.category_id} name={dish.name} photos={dish.media.photos} />
       <div className="mx-auto grid max-w-xl gap-[18px] px-[max(16px,env(safe-area-inset-left))] pb-[calc(40px+env(safe-area-inset-bottom))] pt-[22px]">
         <header className="grid gap-1.5">
           <p className="eyebrow !text-tierra">{cat?.name}{cat?.subtitle ? ` · ${cat.subtitle}` : ""}</p>

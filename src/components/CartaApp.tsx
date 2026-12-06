@@ -125,7 +125,7 @@ export function CartaApp({ categories, dishes, source }: { categories: PublicCat
     return (
       <article key={d.id} className={`card${wide ? " wide" : ""}${out ? " out" : ""}`}>
         <Link href={`/plato/${d.id}`} className="card-open" onClick={rememberPosition} aria-label={`${d.name}, ${money(d.price_pen)}${out ? ", agotado" : ""}`}>
-          <Cover categoryId={d.category_id} ratio={ratio} tag={wide && !out ? "Foto pendiente" : undefined} />
+          <Cover categoryId={d.category_id} ratio={ratio} tag={wide && !out ? "Foto pendiente" : undefined} image={d.media.cover_image} video={out ? null : d.media.cover_video} />
           <span className="card-meta">
             <span className="card-name">{d.name}</span>
             <span className="price">{money(d.price_pen)}</span>
