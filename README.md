@@ -99,3 +99,9 @@ Vigencia de precios y disponibilidad, fotos y videos reales, animación final de
 3. Crea el usuario en Supabase → Authentication → Add user (con «Auto Confirm User»).
 4. Dale rol: `npm run admin:add -- correo@ejemplo.com owner` (`owner`, `editor` o `viewer`).
 5. Entra en `/admin`: publica, marca agotados y cambia precios. Cada cambio queda en `audit_log`.
+
+### Fotos y videos
+
+1. Una sola vez: `npm run storage:setup` crea el álbum público `media` (máx. 10 MB; JPG, PNG, WebP o MP4).
+2. En `/admin`, botón **📷 Fotos** de cada plato: subir, elegir portada (★) o quitar.
+3. Los archivos van directo a Supabase con una URL firmada; el servidor valida tipo y tamaño reales antes de registrarlos.

@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { publishAll, publishCategory, updateDish } from "./actions";
+import { MediaManager } from "./MediaManager";
 
 export type AdminDish = { id: string; category_id: string; name: string; price_pen: number; availability: boolean | null; is_published: boolean };
 type Cat = { id: string; name: string; display_name: string; sort_order: number };
@@ -19,6 +20,7 @@ export function AdminCarta({ categories, dishes, canEdit }: { categories: Cat[];
   const [pending, start] = useTransition();
   const [filter, setFilter] = useState("");
   const [menu, setMenu] = useState(false);
+  const [media, setMedia] = useState<AdminDish | null>(null);
 
   const run = (fn: () => Promise<{ error?: string }>, ok: string) =>
     start(async () => {
@@ -74,8 +76,9 @@ export function AdminCarta({ categories, dishes, canEdit }: { categories: Cat[];
             </div>
             <ul className="divide-y divide-linea overflow-hidden rounded-xl border border-linea bg-white">
               {list.map((d) => (
-                <li key={d.id} className="grid grid-cols-1 items-center gap-3 px-4 py-3 sm:grid-cols-[1fr_auto_auto_auto]">
+                <li key={d.id} className="grid grid-cols-1 items-center gap-3 px-4 py-3 sm:grid-cols-[1fr_auto_auto_auto_auto]">
                   <span className="font-medium">{d.name}</span>
+                  <button onClick={() => setMedia(d)} className="h-9 rounded-lg border border-linea px-3 text-sm">📷 Fotos</button>
                   <label className="flex items-center gap-1 text-sm">
                     S/
                     <input type="number" step="0.5" min="1" defaultValue={d.price_pen} disabled={!canEdit || pending}
@@ -100,6 +103,7 @@ export function AdminCarta({ categories, dishes, canEdit }: { categories: Cat[];
         );
       })}
 
+      {media && <MediaManager dishId={media.id} dishName={media.name} canEdit={canEdit} onClose={() => setMedia(null)} />}
       {msg && (
         <p role="status" className={`fixed bottom-4 left-1/2 -translate-x-1/2 rounded-xl px-4 py-3 text-sm shadow-lg ${msg.bad ? "bg-rojo text-crema" : "bg-negro text-crema"}`}>
           {msg.text}

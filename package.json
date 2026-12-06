@@ -12,7 +12,8 @@
     "import:menu": "tsx --env-file-if-exists=.env.local scripts/import-menu.ts",
     "build:prototipo": "node prototipo/build.js",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
-    "admin:add": "tsx --env-file-if-exists=.env.local scripts/add-admin.ts"
+    "admin:add": "tsx --env-file-if-exists=.env.local scripts/add-admin.ts",
+    "storage:setup": "tsx --env-file-if-exists=.env.local scripts/setup-storage.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

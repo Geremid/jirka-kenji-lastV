@@ -14,12 +14,13 @@ type Row = {
  */
 export async function loadFromSupabase(url: string, key: string): Promise<{ categories: Category[]; dishes: Dish[] }> {
   const db = createClient(url, key, { auth: { persistSession: false } });
-  const [cats, dishes] = await Promise.all([
+  const [cats, dishes, media] = await Promise.all([
     db.from("categories").select("id,name,display_name,sort_order,common").order("sort_order"),
     db
       .from("dishes")
       .select("id,category_id,name,price_pen,description,ingredients,availability,is_published,is_new,is_featured,dish_attributes(attributes)")
       .eq("is_published", true),
+    db.from("media_assets").select("dish_id,kind,storage_key,is_cover,sort_order").eq("is_published", true).order("sort_order"),
   ]);
   if (cats.error) throw new Error(`Supabase categorías: ${cats.error.message}`);
   if (dishes.error) throw new Error(`Supabase platos: ${dishes.error.message}`);
@@ -28,13 +29,24 @@ export async function loadFromSupabase(url: string, key: string): Promise<{ cate
     const r = CategorySchema.safeParse({ ...c, common: c.common ?? {} });
     return r.success ? [r.data] : [];
   });
+  // Medios publicados por plato: portada de imagen, portada de video y galería de fotos.
+  const pub = (k: string) => `${url}/storage/v1/object/public/media/${k}`;
+  const byDish = new Map<string, { cover_image: string | null; cover_video: string | null; photos: string[] }>();
+  for (const m of media.data ?? []) {
+    const e = byDish.get(m.dish_id) ?? { cover_image: null, cover_video: null, photos: [] };
+    if (m.kind === "image") { e.photos.push(pub(m.storage_key)); if (m.is_cover) e.cover_image = pub(m.storage_key); }
+    if (m.kind === "video" && m.is_cover) e.cover_video = pub(m.storage_key);
+    byDish.set(m.dish_id, e);
+  }
+  for (const e of byDish.values()) if (!e.cover_image && e.photos.length) e.cover_image = e.photos[0];
+
   const out: Dish[] = [];
   for (const d of dishes.data as unknown as Row[]) {
     const r = DishSchema.safeParse({
       ...d,
       price_pen: Number(d.price_pen),
       attributes: d.dish_attributes?.attributes,
-      media: { cover_image: null, cover_video: null, photos: [] },
+      media: byDish.get(d.id) ?? { cover_image: null, cover_video: null, photos: [] },
       internal_note: null,
     });
     if (r.success) out.push(r.data);

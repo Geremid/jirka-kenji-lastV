@@ -24,7 +24,7 @@ export function FavoritesList({ dishes }: { dishes: PublicDish[] }) {
       {list.map((d) => (
         <li key={d.id} className="f-item">
           <Link href={`/plato/${d.id}`} className="f-thumb" aria-label={`Ver ${d.name}`}>
-            <Cover categoryId={d.category_id} variant={1} />
+            <Cover categoryId={d.category_id} variant={1} image={d.media.cover_image} />
           </Link>
           <div className="grid min-w-0 gap-[3px]">
             <Link href={`/plato/${d.id}`} className="text-base font-semibold leading-tight">{d.name}</Link>

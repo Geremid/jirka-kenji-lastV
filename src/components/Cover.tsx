@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { CoverVideo } from "./CoverVideo";
 
 /** Tonos de marca por categoría para la portada neutra (rojo, terracota, azul, crema). */
 const TONE: Record<string, [string, string]> = {
@@ -9,11 +10,12 @@ const TONE: Record<string, [string, string]> = {
 };
 
 /**
- * Portada neutra mientras no existan fotos reales (PRD §08: no inventar assets).
- * `variant` cambia la dirección de la luz para distinguir fotos del carrusel.
+ * Portada de un plato: foto real si existe; si no, fondo neutro (no se inventan fotos).
+ * Con `video`, reproduce el clip silencioso solo cuando le toca (PUB-06/07).
  */
-export function Cover({ categoryId, variant = 0, ratio, tag, className = "", label }: {
+export function Cover({ categoryId, variant = 0, ratio, tag, className = "", label, image, video }: {
   categoryId: string; variant?: number; ratio?: string; tag?: string; className?: string; label?: string;
+  image?: string | null; video?: string | null;
 }) {
   const [a, b] = TONE[categoryId] ?? TONE.makis;
   const style = {
@@ -23,8 +25,16 @@ export function Cover({ categoryId, variant = 0, ratio, tag, className = "", lab
   } as CSSProperties;
   return (
     <span className={`cover ${className}`} style={style} role={label ? "img" : undefined} aria-label={label}>
-      <span className="plate" />
-      {tag && <span className="ph-tag">{tag}</span>}
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <>
+          <span className="plate" />
+          {tag && <span className="ph-tag">{tag}</span>}
+        </>
+      )}
+      {video && <CoverVideo src={video} poster={image ?? undefined} />}
     </span>
   );
 }

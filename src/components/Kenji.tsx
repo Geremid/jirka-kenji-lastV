@@ -11,7 +11,7 @@ import { KenjiMascot, type KenjiState } from "./KenjiMascot";
 import { HeartButton } from "./HeartButton";
 import { Cover } from "./Cover";
 
-type Result = { dish_id: string; category_id: string; name: string; price_pen: number; reason: string; detail_url: string };
+type Result = { dish_id: string; category_id: string; cover_image: string | null; name: string; price_pen: number; reason: string; detail_url: string };
 type Flow = {
   step: "modes" | "q" | "results";
   mode: ModeId | null;
@@ -218,7 +218,7 @@ export function Kenji() {
                     {flow.results.map((r) => (
                       <li key={r.dish_id} className="k-card">
                         <Link href={r.detail_url} className="k-thumb" onClick={close} aria-label={`Ver ${r.name}`}>
-                          <Cover categoryId={r.category_id} variant={2} />
+                          <Cover categoryId={r.category_id} variant={2} image={r.cover_image} />
                         </Link>
                         <div className="k-info">
                           <h3>{r.name}</h3>
