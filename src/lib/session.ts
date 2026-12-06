@@ -25,4 +25,6 @@ export const KEYS = {
   greeted: "jk.greeted",
   auto: "jk.auto",
   carta: "jk.carta",
+  tips: "jk.tips",
+  tipsOff: "jk.tipsOff",
 } as const;
