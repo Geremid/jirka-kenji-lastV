@@ -29,16 +29,18 @@ export async function loadFromSupabase(url: string, key: string): Promise<{ cate
     const r = CategorySchema.safeParse({ ...c, common: c.common ?? {} });
     return r.success ? [r.data] : [];
   });
-  // Medios publicados por plato: portada de imagen, portada de video y galería de fotos.
+  // Medios publicados por plato: portada de imagen, portada de video y galería del detalle
+  // (fotos y videos juntos, en el orden en que se subieron; los videos terminan en .mp4).
   const pub = (k: string) => `${url}/storage/v1/object/public/media/${k}`;
   const byDish = new Map<string, { cover_image: string | null; cover_video: string | null; photos: string[] }>();
   for (const m of media.data ?? []) {
     const e = byDish.get(m.dish_id) ?? { cover_image: null, cover_video: null, photos: [] };
-    if (m.kind === "image") { e.photos.push(pub(m.storage_key)); if (m.is_cover) e.cover_image = pub(m.storage_key); }
+    e.photos.push(pub(m.storage_key));
+    if (m.kind === "image" && m.is_cover) e.cover_image = pub(m.storage_key);
     if (m.kind === "video" && m.is_cover) e.cover_video = pub(m.storage_key);
     byDish.set(m.dish_id, e);
   }
-  for (const e of byDish.values()) if (!e.cover_image && e.photos.length) e.cover_image = e.photos[0];
+  for (const e of byDish.values()) if (!e.cover_image) e.cover_image = e.photos.find((p) => !p.endsWith(".mp4")) ?? null;
 
   const out: Dish[] = [];
   for (const d of dishes.data as unknown as Row[]) {
