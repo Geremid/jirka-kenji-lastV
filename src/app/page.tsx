@@ -8,12 +8,19 @@ export default function Home() {
     <>
       <section className="intro">
         <div className="intro-in">
-          {/* Logotipo original, variante de líneas blancas sobre negro (manual pág. 9). Mínimo 160 px (pág. 7). */}
-          <h1>
-            <Image src="/brand/logo-blanco.png" alt="Jirka Restaurant Nikkei" width={168} height={125} priority style={{ margin: "6px 0 10px" }} />
+          {/* Logotipo original, variante de líneas rojas sobre negro (manual pág. 9). Mínimo 160 px (pág. 7). */}
+          <h1 className="intro-logo">
+            <Image src="/brand/logo-rojo.png" alt="Jirka Restaurant Nikkei" width={176} height={131} priority />
           </h1>
-          <p className="eyebrow">Carta digital · Huaraz</p>
-          <p className="lead">Cocina nikkei desde Huaraz. Recorre la carta a tu ritmo o deja que Kenji te sugiera algo.</p>
+          <div className="brand-bar" aria-hidden>
+            <span style={{ background: "#8FADBF" }} /><span style={{ background: "#964C33" }} /><span style={{ background: "#C11F31" }} />
+          </div>
+          <p className="eyebrow">Restaurant Nikkei · Huaraz</p>
+          <p className="lead">Cocina nikkei desde los Andes. Recorre la carta a tu ritmo o deja que <b>Kenji</b> te sugiera algo.</p>
+          <a href="#galeria" className="intro-cta">
+            Ver la carta
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </a>
         </div>
       </section>
       <Suspense fallback={<GallerySkeleton />}>

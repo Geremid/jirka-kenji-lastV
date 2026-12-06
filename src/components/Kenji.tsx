@@ -32,13 +32,22 @@ async function post<T>(url: string, body: unknown): Promise<T> {
   return r.json() as Promise<T>;
 }
 
+const TIPS = [
+  "Blub blub… ¿te ayudo a elegir?",
+  "¿Primera vez en Jirka? Déjame recomendarte.",
+  "¿Fresco y ligero o algo intenso? Yo te guío.",
+  "Nado entre la carta para encontrarte algo rico.",
+  "Soy un pez con buen gusto. Pregúntame.",
+];
+const TIPS_MAX = 6;
+
 /** Kenji, anfitrión gastronómico (KEN-01…05): flujos guiados por botones, sin chat ni audio. */
 export function Kenji() {
   const pathname = usePathname();
   const { kenjiOpen: open, setKenjiOpen: setOpen } = useUi();
   const [flow, setFlowState] = useState<Flow>(fresh);
   const [busy, setBusy] = useState(false);
-  const [bubble, setBubble] = useState(false);
+  const [bubble, setBubble] = useState<string | null>(null);
   const [drag, setDrag] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
@@ -53,13 +62,23 @@ export function Kenji() {
     if (saved?.step) setFlowState({ ...fresh(), ...saved });
   }, []);
 
-  // Saludo discreto, una vez por sesión y sin bloquear la carta.
+  // Mensajes propios de Kenji en la carta: el primero a los 3 s y luego cada 12 s, 4 s visibles,
+  // en el orden definido. Se detienen si la persona ya abrió a Kenji, cerró un mensaje o tras 6 por visita.
   useEffect(() => {
-    if (pathname !== "/" || readSession(KEYS.greeted, false)) return;
-    const show = setTimeout(() => { writeSession(KEYS.greeted, true); setBubble(true); }, 1400);
-    const hide = setTimeout(() => setBubble(false), 9400);
-    return () => { clearTimeout(show); clearTimeout(hide); };
-  }, [pathname]);
+    if (pathname !== "/" || open) return;
+    let hide: ReturnType<typeof setTimeout>;
+    const say = () => {
+      const shown = readSession<number>(KEYS.tips, 0);
+      if (shown >= TIPS_MAX || readSession(KEYS.tipsOff, false) || document.visibilityState !== "visible") return;
+      writeSession(KEYS.tips, shown + 1);
+      setBubble(TIPS[shown % TIPS.length]);
+      clearTimeout(hide);
+      hide = setTimeout(() => setBubble(null), 4000);
+    };
+    let every: ReturnType<typeof setInterval>;
+    const first = setTimeout(() => { say(); every = setInterval(say, 12000); }, 3000);
+    return () => { clearTimeout(first); clearInterval(every); clearTimeout(hide); };
+  }, [pathname, open]);
 
   // Panel abierto: bloquea el fondo, Escape cierra y el foco va al botón de cerrar.
   useEffect(() => {
@@ -124,6 +143,7 @@ export function Kenji() {
   const close = () => { setOpen(false); setDrag(0); setTimeout(() => fabRef.current?.focus({ preventScroll: true }), 0); };
 
   const mascot: KenjiState = busy ? "think" : flow.step === "results" && flow.status === "ok" ? "reco" : flow.step === "q" ? "think" : "greet";
+  const bigKenji = flow.step === "modes" || flow.step === "q" || (flow.step === "results" && flow.status === "ok");
   const hiddenFab = open || pathname.startsWith("/plato/") || pathname.startsWith("/admin");
 
   const mode = flow.mode ? modeOf(flow.mode) : null;
@@ -134,15 +154,15 @@ export function Kenji() {
   return (
     <>
       <button ref={fabRef} type="button" className={`fab${hiddenFab ? " hide" : ""}`} aria-label="Abrir a Kenji, tu guía gastronómico"
-        tabIndex={hiddenFab ? -1 : 0} onClick={() => { setBubble(false); setOpen(true); }}>
+        tabIndex={hiddenFab ? -1 : 0} onClick={() => { setBubble(null); writeSession(KEYS.tipsOff, true); setOpen(true); }}>
         <KenjiMascot state={bubble ? "greet" : flow.step === "results" ? "reco" : "idle"} />
       </button>
       {bubble && !hiddenFab && (
         <>
-          <button type="button" className="bubble" onClick={() => { setBubble(false); setOpen(true); }}>
-            ¡Hola! Soy Kenji. ¿Qué te provoca hoy?
+          <button type="button" className="bubble" key={bubble} aria-live="polite" onClick={() => { setBubble(null); writeSession(KEYS.tipsOff, true); setOpen(true); }}>
+            {bubble}
           </button>
-          <button type="button" className="bubble-x" style={{ bottom: "calc(var(--sb) + 64px)" }} aria-label="Cerrar saludo" onClick={() => setBubble(false)}>×</button>
+          <button type="button" className="bubble-x" style={{ bottom: "calc(var(--sb) + 64px)" }} aria-label="Cerrar mensaje de Kenji" onClick={() => { setBubble(null); writeSession(KEYS.tipsOff, true); }}>×</button>
         </>
       )}
 
@@ -154,9 +174,14 @@ export function Kenji() {
           onTouchMove={(e) => { if (y0.current != null) setDrag(Math.max(0, e.touches[0].clientY - y0.current)); }}
           onTouchEnd={() => { if (drag > 90) close(); else setDrag(0); y0.current = null; }}>
           <div className="grip" aria-hidden />
-          <div className="s-head">
-            <KenjiMascot state={mascot} />
-            <div className="who"><b>Kenji</b><span>Tu guía gastronómico en Jirka Nikkei</span></div>
+          <div className={`s-head${bigKenji ? " min" : ""}`}>
+            {/* En el saludo y en las preguntas ya aparece Kenji grande: la cabecera solo queda con «cerrar». */}
+            {bigKenji ? <div className="who" /> : (
+              <>
+                <KenjiMascot state={mascot} />
+                <div className="who"><b>Kenji</b><span>Tu guía gastronómico en Jirka Nikkei</span></div>
+              </>
+            )}
             <button ref={closeRef} type="button" className="icon-btn" aria-label="Cerrar Kenji" onClick={close}>
               <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" /></svg>
             </button>
@@ -166,9 +191,14 @@ export function Kenji() {
         <div className="s-body" ref={bodyRef} aria-busy={busy}>
           {flow.step === "modes" && (
             <>
-              <div className="grid gap-1">
-                <p className="k-say">¡Hola! Soy Kenji. ¿Qué te provoca hoy?</p>
-                <p className="note">Elige cómo quieres que te ayude.</p>
+              <div className="k-hello">
+                {/* Estado «Saludo» (KEN-04): ilustración oficial con guiño, animada al abrir el panel. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/kenji-saludo.png" alt="" aria-hidden width={400} height={281} className="k-hello-img" key={open ? "on" : "off"} />
+                <div className="grid gap-1">
+                  <p className="k-say">¡Hola! Soy Kenji. ¿Qué te provoca hoy?</p>
+                  <p className="note">Elige cómo quieres que te ayude.</p>
+                </div>
               </div>
               <ul className="k-modes">
                 {MODES.map((m) => (
@@ -191,7 +221,12 @@ export function Kenji() {
                 <span className="bar-p"><i style={{ width: `${((qs.indexOf(current) + 1) / qs.length) * 100}%` }} /></span>
                 <span>{mode.title}</span>
               </div>
-              <p className="k-say">{current.title}</p>
+              <div className="k-hello k-think">
+                {/* Estado «Pensando» (KEN-04): ilustración oficial con mirada curiosa. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/kenji-pensando.png" alt="" aria-hidden width={400} height={347} className="k-think-img" key={current.key} />
+                <p className="k-say">{current.title}</p>
+              </div>
               <div className="k-opts">
                 {current.options.filter(([v]) => flow.viable.includes(v)).map(([v, label]) => (
                   <button key={v} type="button" className={`k-opt${v === "any" ? " any" : ""}`} disabled={busy} onClick={() => answer(current.key, v)}>
@@ -211,7 +246,12 @@ export function Kenji() {
             <>
               {flow.status === "ok" && mode && (
                 <>
-                  <p className="k-say">{flow.excluded.length ? "Otras opciones para ti" : mode.intro}:</p>
+                  <div className="k-hello k-reco">
+                    {/* Estado «Recomendando» (KEN-04): ilustración oficial con la carta en la aleta. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/kenji-recomendando.png" alt="" aria-hidden width={400} height={275} className="k-reco-img" key={flow.excluded.length} />
+                    <p className="k-say">{flow.excluded.length ? "Otras opciones para ti" : mode.intro}:</p>
+                  </div>
                   {veg && <p className="k-warn">Opciones según su preparación base. Confirma las salsas y cualquier restricción con nuestro personal.</p>}
                   {flow.answers.people === "3" && <p className="k-warn">Para tres o más, combina varias opciones. Nuestro personal te orienta sobre las porciones.</p>}
                   <ul className="k-res">
