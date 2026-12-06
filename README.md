@@ -10,8 +10,8 @@ Carta digital interactiva de **Jirka Restaurant Nikkei** (Huaraz, Perú), con **
 |---|---|
 | Conceptualización y especificación V1.1 | Cerrada |
 | Prototipo móvil navegable (HTML) | Listo para revisión |
-| 1 · Base tecnológica (Next.js + Supabase) | En revisión (`feat/base-nextjs`) |
-| 2 · Web pública | Pendiente |
+| 1 · Base tecnológica (Next.js + Supabase) | En revisión (PR #1) |
+| 2 · Web pública | En revisión (`feat/web-publica`) |
 | 3 · Administración | Pendiente |
 | 4 · Kenji (motor en servidor + mascota animada) | Pendiente |
 | 5 · Analítica | Pendiente |

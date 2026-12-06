@@ -23,6 +23,8 @@ export type PublicDish = {
   profile: string[];
   availability: "disponible" | "agotado";
   badges: ("nuevo" | "recomendado")[];
+  /** Consejo de Kenji construido solo con datos confirmados; null si no hay nada validado que decir. */
+  kenji_tip: string | null;
   media: { cover_image: string | null; cover_video: string | null; photos: string[] };
 };
 
@@ -49,8 +51,24 @@ export function publicProfile(d: Dish): string[] {
   return out;
 }
 
+const joinEs = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}` : xs[0]);
+
+/** Consejo integrado en el detalle (KEN-02). Máximo dos frases, sin recetas ni promesas dietarias. */
+export function kenjiTip(d: Dish, category?: Category): string | null {
+  const a = d.attributes;
+  const tips: string[] = [];
+  if (a.serving === "dos") tips.push("Está pensado para dos personas; una buena forma de empezar juntos.");
+  else if (a.shareable === true) tips.push("Se presta para compartir en la mesa.");
+  if (a.diet === "vegano_base" || a.diet === "vegetariano_base")
+    tips.push(`Su preparación base es ${a.diet === "vegano_base" ? "vegana" : "vegetariana"}. Confirma las salsas con nuestro personal.`);
+  const sauces = category?.common.table_sauces ?? [];
+  if (sauces.length && a.diet == null) tips.push(`Se acompaña con ${joinEs(sauces)}, que se sirven aparte.`);
+  if (a.has_wasabi === true) tips.push("Lleva wasabi.");
+  return tips.length ? tips.slice(0, 2).join(" ") : null;
+}
+
 /** Devuelve null si el plato no debe mostrarse en la carta pública. */
-export function toPublicDish(d: Dish): PublicDish | null {
+export function toPublicDish(d: Dish, category?: Category): PublicDish | null {
   if (!d.is_published || d.availability === null) return null;
   const badges: PublicDish["badges"] = [];
   if (d.is_new === true) badges.push("nuevo");
@@ -65,6 +83,7 @@ export function toPublicDish(d: Dish): PublicDish | null {
     profile: publicProfile(d),
     availability: d.availability ? "disponible" : "agotado",
     badges,
+    kenji_tip: kenjiTip(d, category),
     media: { cover_image: d.media.cover_image, cover_video: d.media.cover_video, photos: d.media.photos },
   };
 }

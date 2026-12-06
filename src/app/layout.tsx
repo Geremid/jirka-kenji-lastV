@@ -1,6 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Barlow } from "next/font/google";
+import { Providers } from "@/components/Providers";
+import { Kenji } from "@/components/Kenji";
 import "./globals.css";
+import "./carta.css";
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -21,7 +25,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-PE" className={`${barlow.variable} h-full`}>
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full font-sans">
+        <Providers>
+          {children}
+          {/* Kenji lee la ruta actual: en su propio Suspense para no bloquear el prerender. */}
+          <Suspense fallback={null}>
+            <Kenji />
+          </Suspense>
+        </Providers>
+      </body>
     </html>
   );
 }

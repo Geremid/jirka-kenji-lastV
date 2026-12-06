@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import menu from "../../../menu.json";
 import { CatalogSchema, type Dish } from "@/lib/catalog/schema";
-import { candidates, recommend } from "./recommend";
+import { candidates, recommend, viableOptions } from "./recommend";
 import type { Answers, ModeId } from "./questions";
 import { validAnswers } from "./questions";
 
@@ -151,6 +151,19 @@ describe("Reglas universales", () => {
   it("es determinista", () => {
     const a = recommend(catalog, "m1", { profile: "any", protein: "any" });
     expect(recommend(catalog, "m1", { profile: "any", protein: "any" })).toEqual(a);
+  });
+});
+
+describe("Opciones viables", () => {
+  it("vegano oculta sabores sin afinidad y deja Crocante", () => {
+    const v = viableOptions(catalog.dishes, "m3", { protein: "vegano" }, "taste", ["salado", "ahumado", "crocante", "any"]);
+    expect(v).toEqual(["crocante", "any"]);
+  });
+  it("picante: pollo tiene todos los niveles confirmados; vegano solo «sin picante»", () => {
+    const v = viableOptions(catalog.dishes, "m3", { protein: "pollo" }, "spice", ["ninguno", "suave", "medio", "intenso", "any"]);
+    expect(v).toEqual(["ninguno", "suave", "medio", "intenso", "any"]);
+    const veg = viableOptions(catalog.dishes, "m3", { protein: "vegano" }, "spice", ["ninguno", "suave", "medio", "intenso", "any"]);
+    expect(veg).toEqual(["ninguno", "any"]);
   });
 });
 
