@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Identidad Jirka (PRD §01): rojo como acento; negro y blanco cálido como bases;
+   terracota y azul secundarios. Bahnschrift es la fuente oficial; Barlow es respaldo
+   web hasta verificar la licencia de distribución. */
+@theme {
+  --color-rojo: #C11F31;
+  --color-negro: #000000;
+  --color-tierra: #964C33;
+  --color-azul: #8FADBF;
+  --color-crema: #FAF7F0;
+  --color-tinta: #16110E;
+  --color-gris: #6B615B;
+  --color-linea: #E6DFD3;
+  --color-papel: #F2EDE3;
+  --color-carbon: #0E0C0B;
+  --font-sans: "Bahnschrift", var(--font-barlow), "Segoe UI", system-ui, sans-serif;
+  --ease-suave: cubic-bezier(.2, .7, .2, 1);
+}
+
+html { background: var(--color-crema); }
+body {
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 2px solid var(--color-rojo); outline-offset: 2px; }
+
+/* Portada neutra mientras no existan fotos reales (PRD §08: no inventar assets). */
+.cover-placeholder {
+  background:
+    radial-gradient(120% 85% at 65% 30%, rgb(193 31 49 / .5), transparent 56%),
+    radial-gradient(90% 70% at 12% 108%, rgb(143 173 191 / .25), transparent 62%),
+    var(--color-carbon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}

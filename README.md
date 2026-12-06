@@ -10,16 +10,48 @@ Carta digital interactiva de **Jirka Restaurant Nikkei** (Huaraz, Perú), con **
 |---|---|
 | Conceptualización y especificación V1.1 | Cerrada |
 | Prototipo móvil navegable (HTML) | Listo para revisión |
-| 1 · Base tecnológica (Next.js + Supabase) | Pendiente |
+| 1 · Base tecnológica (Next.js + Supabase) | En revisión (`feat/base-nextjs`) |
 | 2 · Web pública | Pendiente |
 | 3 · Administración | Pendiente |
 | 4 · Kenji (motor en servidor + mascota animada) | Pendiente |
 | 5 · Analítica | Pendiente |
 | 6 · Validación, piloto y lanzamiento | Pendiente |
 
+## Arranque
+
+Requiere Node.js 20.11 o superior (CI usa 24).
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Con `DEMO_CATALOG=1` (solo desarrollo y previews) la carta usa `menu.json` como demostración, con todo publicado y disponible y un aviso visible. Para usar la base real, completa `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`.
+
+| Comando | Qué hace |
+|---|---|
+| `npm run check` | Lint, typecheck, tests y build (lo mismo que CI) |
+| `npm test` | Tests del recomendador y del catálogo (casos de `KENJI_LOGIC.md` §6) |
+| `npm run import:menu` | Valida `menu.json` y simula la importación; `-- --apply` escribe en Supabase |
+| `npm run build:prototipo` | Regenera el prototipo HTML |
+
+### Supabase
+
+1. Crea un proyecto y ejecuta `supabase/migrations/0001_catalogo_inicial.sql` (SQL Editor o Supabase CLI).
+2. Completa `.env.local` y ejecuta `npm run import:menu -- --apply`. Los 74 platos entran **sin publicar** y con disponibilidad pendiente.
+3. Publica y confirma disponibilidad desde el panel (Fase 3) o directamente en la tabla `dishes`.
+
+La importación es idempotente: actualiza categorías, crea platos nuevos y nunca sobrescribe platos existentes.
+
 ## Estructura
 
 ```
+src/app/                    Rutas: / · /plato/[id] · /favoritos · /admin · POST /api/kenji/recommend
+src/lib/catalog/            Esquema (zod), DTO público, fuentes de datos (Supabase o demo)
+src/lib/kenji/              Preguntas y motor de reglas de Kenji + tests
+supabase/migrations/        Esquema con RLS: datos públicos separados de atributos y notas internas
+scripts/import-menu.ts      Importación idempotente de la semilla
 PRD.md               Alcance, experiencia, arquitectura y contrato de implementación
 KENJI_LOGIC.md       Reglas del recomendador: modalidades, preguntas, puntuación y casos de prueba
 menu.json            Semilla de 12 categorías y 74 platos (privada; no servir desde /public)
