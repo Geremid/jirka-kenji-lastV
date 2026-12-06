@@ -7,19 +7,32 @@ import { Cover } from "./Cover";
 const PLACEHOLDERS = 3; // marcadores mientras el plato no tenga fotos reales
 const isVideo = (url: string) => /\.mp4(\?|$)/i.test(url);
 
-/** Video del carrusel: silencioso y en bucle; solo se reproduce el que está a la vista. */
+/**
+ * Video del carrusel: silencioso y en bucle; solo se reproduce el que está a la vista.
+ * Se muestra completo; detrás, una copia ampliada y desenfocada del mismo video rellena los lados.
+ */
 function SlideVideo({ src, active, label }: { src: string; active: boolean; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const bg = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
+    const vids = [ref.current, bg.current].filter((v): v is HTMLVideoElement => !!v);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (active && !reduced) v.play().catch(() => {});
-    else v.pause();
+    for (const v of vids) {
+      if (active && !reduced) v.play().catch(() => {});
+      else v.pause();
+    }
+    // Mantiene el fondo alineado con el video principal al reiniciar el bucle.
+    const main = ref.current;
+    const sync = () => { if (bg.current && main && Math.abs(bg.current.currentTime - main.currentTime) > 0.3) bg.current.currentTime = main.currentTime; };
+    main?.addEventListener("seeked", sync);
+    main?.addEventListener("playing", sync);
+    return () => { main?.removeEventListener("seeked", sync); main?.removeEventListener("playing", sync); };
   }, [active]);
   return (
     <span className="cover d-slide" role="img" aria-label={label}>
-      <video ref={ref} src={src} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full bg-negro object-contain" />
+      <video ref={bg} src={src} muted loop playsInline preload="metadata" aria-hidden
+        className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl" />
+      <video ref={ref} src={src} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-contain" />
     </span>
   );
 }
