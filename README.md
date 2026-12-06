@@ -1,8 +1,29 @@
-# Jirka Nikkei · Kenji
+<p align="center">
+  <img src="public/brand/logo-color.png" alt="Jirka Restaurant Nikkei" width="200">
+</p>
+
+<h1 align="center">Jirka Nikkei · Restaurante</h1>
+
+<p align="center"><b>Carta digital interactiva con Kenji, tu guía gastronómico</b></p>
+
+<p align="center">
+  <a href="https://kenjicarta.vercel.app"><b>🌐 Ver la plataforma en vivo → kenjicarta.vercel.app</b></a>
+</p>
+
+<p align="center">
+  <img src="public/brand/kenji.png" alt="Kenji, la mascota de Jirka" width="220">
+</p>
+
+---
 
 Carta digital interactiva de **Jirka Restaurant Nikkei** (Huaraz, Perú), con **Kenji** como anfitrión gastronómico que recomienda platos reales de la carta. El cliente entra por QR desde su celular, sin registro ni descarga. No es una tienda ni un sistema de pedidos: el pedido se hace con el personal.
 
-> Repositorio privado. Contiene la semilla de la carta con notas internas y recursos de marca. No hacerlo público.
+| | Enlace |
+|---|---|
+| 🍽️ Carta pública | [kenjicarta.vercel.app](https://kenjicarta.vercel.app) |
+| 🔐 Panel del personal (requiere cuenta) | [kenjicarta.vercel.app/admin](https://kenjicarta.vercel.app/admin) |
+
+> Versión de prueba. Antes del lanzamiento comercial se migrará a un alojamiento que permita uso comercial.
 
 ## Estado
 
