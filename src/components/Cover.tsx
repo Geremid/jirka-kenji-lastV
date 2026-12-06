@@ -13,9 +13,11 @@ const TONE: Record<string, [string, string]> = {
  * Portada de un plato: foto real si existe; si no, fondo neutro (no se inventan fotos).
  * Con `video`, reproduce el clip silencioso solo cuando le toca (PUB-06/07).
  */
-export function Cover({ categoryId, variant = 0, ratio, tag, className = "", label, image, video }: {
+export function Cover({ categoryId, variant = 0, ratio, tag, className = "", label, image, video, fit = "cover" }: {
   categoryId: string; variant?: number; ratio?: string; tag?: string; className?: string; label?: string;
   image?: string | null; video?: string | null;
+  /** "contain": muestra la foto completa sin recortar, con la misma foto desenfocada de fondo (detalle). */
+  fit?: "cover" | "contain";
 }) {
   const [a, b] = TONE[categoryId] ?? TONE.makis;
   const style = {
@@ -25,7 +27,14 @@ export function Cover({ categoryId, variant = 0, ratio, tag, className = "", lab
   } as CSSProperties;
   return (
     <span className={`cover ${className}`} style={style} role={label ? "img" : undefined} aria-label={label}>
-      {image ? (
+      {image && fit === "contain" ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+        </>
+      ) : image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       ) : (

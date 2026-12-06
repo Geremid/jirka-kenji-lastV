@@ -19,7 +19,7 @@ function SlideVideo({ src, active, label }: { src: string; active: boolean; labe
   }, [active]);
   return (
     <span className="cover d-slide" role="img" aria-label={label}>
-      <video ref={ref} src={src} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />
+      <video ref={ref} src={src} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full bg-negro object-contain" />
     </span>
   );
 }
@@ -60,7 +60,7 @@ export function DishMedia({ categoryId, name, photos = [] }: { categoryId: strin
           const label = `${real && isVideo(photos[v]) ? "Video" : "Foto"} ${v + 1} de ${COUNT} de ${name}${real ? "" : " (pendiente)"}`;
           return real && isVideo(photos[v])
             ? <SlideVideo key={v} src={photos[v]} active={v === i && !zoom} label={label} />
-            : <Cover key={v} categoryId={categoryId} variant={v} className="d-slide" tag={tagOf(v)} image={photos[v]} label={label} />;
+            : <Cover key={v} categoryId={categoryId} variant={v} className="d-slide" tag={tagOf(v)} image={photos[v]} label={label} fit="contain" />;
         })}
       </div>
       {COUNT > 1 && (
@@ -88,7 +88,7 @@ export function DishMedia({ categoryId, name, photos = [] }: { categoryId: strin
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
           {current && isVideo(current)
             ? <video src={current} muted loop playsInline autoPlay controls className="max-h-full w-full object-contain" />
-            : <Cover categoryId={categoryId} variant={i} tag={tagOf(i)} image={current} />}
+            : <Cover categoryId={categoryId} variant={i} tag={tagOf(i)} image={current} fit="contain" />}
           <button type="button" className="float-btn" onClick={() => setZoom(false)} aria-label="Cerrar" autoFocus>
             <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" /></svg>
           </button>
