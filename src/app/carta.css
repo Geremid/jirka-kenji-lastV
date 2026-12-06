@@ -192,6 +192,9 @@
 .float-btn { position: absolute; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / .45); color: var(--color-crema); backdrop-filter: blur(8px); }
 .float-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 .d-back { top: calc(12px + var(--st)); left: calc(12px + env(safe-area-inset-left, 0px)); }
+.d-prev, .d-next { top: 50%; transform: translateY(-50%); }
+.d-prev { left: calc(12px + env(safe-area-inset-left, 0px)); }
+.d-next { right: calc(12px + env(safe-area-inset-right, 0px)); }
 .d-zoom { bottom: 12px; right: calc(12px + env(safe-area-inset-right, 0px)); }
 .lightbox { position: fixed; inset: 0; z-index: 60; background: var(--color-negro); display: grid; place-items: center; }
 .lightbox .cover { width: 100%; aspect-ratio: 1/1; max-height: 100%; }
