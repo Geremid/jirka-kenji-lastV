@@ -11,7 +11,8 @@ Dominio actual (versión de prueba en Vercel): **https://kenjicarta.vercel.app**
 | Carta digital | [kenjicarta.vercel.app](https://kenjicarta.vercel.app) | Carta con galería, buscador, favoritos y Kenji. Es la que va en el QR de las mesas. |
 | Detalle de un plato | `kenjicarta.vercel.app/plato/<id>` | Ficha de cada plato. Ej.: [/plato/udon-saltado-nikkei](https://kenjicarta.vercel.app/plato/udon-saltado-nikkei) |
 | Mis favoritos | [kenjicarta.vercel.app/favoritos](https://kenjicarta.vercel.app/favoritos) | Platos guardados con el ♡ durante la visita. No genera pedidos. |
-| Proformas navideñas | [kenjicarta.vercel.app/proformas](https://kenjicarta.vercel.app/proformas) | Cena navideña 2026: elegir opción, generar comprobante y enviarlo por WhatsApp. Vigente hasta el 24 de diciembre. |
+| Proformas navideñas | [kenjicarta.vercel.app/proformas](https://kenjicarta.vercel.app/proformas) | Cena navideña 2026: elegir opción, generar comprobante y enviarlo por WhatsApp. Vigente hasta el 24 de diciembre. Código PR-DDNOMPERS. |
+| Reservas | [kenjicarta.vercel.app/reservas](https://kenjicarta.vercel.app/reservas) | Solicitud para separar mesa (individual, cita, cumpleaños, aniversario o grupo) con comprobante para WhatsApp. Código RS-DDNOMPERS. Los pedidos anticipados se coordinan por WhatsApp. |
 
 ## Páginas privadas (solo personal)
 
@@ -35,8 +36,6 @@ Dominio actual (versión de prueba en Vercel): **https://kenjicarta.vercel.app**
 | Vercel (publicación) | [vercel.com](https://vercel.com) | Despliegues y vistas previas de cada rama. |
 | Supabase (base de datos) | [supabase.com/dashboard](https://supabase.com/dashboard) | Carta, cuentas del personal y fotos. |
 
-## Próximos enlaces previstos
+## Códigos de los comprobantes
 
-| Página | Estado |
-|---|---|
-| `/reservas` | Idea aprobada, pendiente de construir. |
+Formato `TIPO-DDNOMPERS`: tipo (RS reserva, PR proforma), día (de la reserva o del pedido de proforma), 3 primeras letras del nombre sin tildes y número de personas. Ej.: **RS-07CAR2** = reserva del día 07 a nombre de Carlos para 2 personas.
