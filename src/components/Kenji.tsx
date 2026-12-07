@@ -144,7 +144,7 @@ export function Kenji() {
 
   const mascot: KenjiState = busy ? "think" : flow.step === "results" && flow.status === "ok" ? "reco" : flow.step === "q" ? "think" : "greet";
   const bigKenji = flow.step === "modes" || flow.step === "q" || (flow.step === "results" && flow.status === "ok");
-  const hiddenFab = open || pathname.startsWith("/plato/") || pathname.startsWith("/admin");
+  const hiddenFab = open || pathname.startsWith("/plato/") || pathname.startsWith("/admin") || pathname.startsWith("/proformas");
 
   const mode = flow.mode ? modeOf(flow.mode) : null;
   const qs = mode ? mode.questions(flow.answers) : [];
