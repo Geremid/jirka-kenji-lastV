@@ -23,7 +23,7 @@ export const CAMPANA = {
 
 export const PROFORMAS: Proforma[] = [
   {
-    id: "opcion-1", numero: 1, plato: "Pollo a la parrilla", aperitivo: "Maracuyá sour",
+    id: "opcion-1", numero: 1, plato: "¼ de pollo a la parrilla", aperitivo: "Maracuyá sour",
     acompanamientos: ["Ensalada fresca", "Papas fritas nativas"], incluye: ["Panetón", "Chocolate caliente"], precio: 38,
   },
   {
