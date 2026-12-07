@@ -92,7 +92,7 @@ function Panel({ proforma, onClose }: { proforma: Proforma | null; onClose: () =
     if (!vigente()) return setErr(`La campaña terminó el ${CAMPANA.hastaTexto}.`);
     setBusy(true);
     try {
-      const codigo = nuevoCodigo();
+      const codigo = nuevoCodigo("PR", new Date().getDate(), nombre, personas);
       const blob = await dibujarComprobante({
         proforma, personas, nombre: nombre.trim(), whatsapp: `+51 ${c.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3")}`, codigo, fecha: new Date(),
       });
