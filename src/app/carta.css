@@ -341,3 +341,26 @@
 .rs-info { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 12px 14px; border-radius: 14px; background: #EDF2F5; border: 1px solid #C9D8E1; color: #2E4450; font-size: 14px; line-height: 1.45; }
 .rs-info svg { width: 22px; height: 22px; fill: none; stroke: #4F7184; stroke-width: 1.8; }
 .rs-info b { font-weight: 600; color: #1F3440; }
+
+/* ---------- Carta: accesos a Google e Instagram (abajo a la izquierda) ---------- */
+.social-dock { position: fixed; z-index: 29; left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(18px + var(--sb)); display: flex; flex-direction: column; gap: 10px; transition: opacity var(--t), transform var(--t) var(--ease); }
+.social-dock.hide { opacity: 0; pointer-events: none; transform: translateY(12px); }
+.sd-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--color-negro); color: var(--color-crema); box-shadow: 0 8px 18px rgb(0 0 0 / .22); transition: transform 160ms var(--ease), background var(--t); }
+.sd-btn:active { transform: scale(.92); }
+.sd-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.sd-star { background: var(--color-rojo); }
+.sd-star svg { fill: var(--color-crema); stroke: var(--color-crema); }
+.sd-btn::after { content: attr(data-tip); position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-4px, -50%); white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: var(--color-negro); color: var(--color-crema); font-size: 12.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms var(--ease); }
+@media (hover: hover) { .sd-btn:hover::after { opacity: 1; transform: translate(0, -50%); } }
+/* El botón «Ver favoritos» se corre a la derecha de los accesos para no taparlos. */
+.fav-cta { left: calc(72px + env(safe-area-inset-left, 0px)); }
+.toast { left: calc(72px + env(safe-area-inset-left, 0px)); }
+
+/* Mensaje «Añadido a ♥ para tu pedido» y corazón del encabezado activo. */
+.toast-msg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 13px; }
+.toast { flex-direction: column; align-items: flex-start; gap: 0; padding: 10px 14px 4px; }
+.toast button { padding: 6px 0; font-size: 13px; }
+.toast-msg svg { flex: none; width: 15px; height: 15px; fill: var(--color-rojo); stroke: var(--color-rojo); stroke-width: 1.8; }
+.icon-btn.fav-on { background: var(--color-rojo); border-color: var(--color-rojo); color: var(--color-crema); }
+.icon-btn.fav-on svg { fill: var(--color-crema); stroke: var(--color-crema); }
+.icon-btn.fav-on .count { background: var(--color-crema); color: var(--color-rojo); }

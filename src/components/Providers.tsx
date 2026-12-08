@@ -53,7 +53,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <UiContext.Provider value={{ favs, isFav, toggleFav, kenjiOpen, setKenjiOpen }}>
       {children}
       <div className={`toast${toast ? "" : " hide"}`} role="status" aria-live="polite">
-        <span>Añadido a favoritos</span>
+        <span className="toast-msg">Añadido a <svg viewBox="0 0 24 24" aria-label="favoritos"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z" /></svg> para tu pedido</span>
         <button
           type="button"
           tabIndex={toast ? 0 : -1}

@@ -11,6 +11,12 @@ import { HeartButton, HeartIcon } from "./HeartButton";
 
 import { money } from "@/lib/format";
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** Enlaces públicos del restaurante (confirmados por Jirka). */
+const LINKS = {
+  resena: "https://search.google.com/local/writereview?placeid=ChIJ8diVzgsNqZER7YWsQ5GNGrs",
+  instagram: "https://www.instagram.com/jirka_nikkei/",
+  mapa: "https://maps.app.goo.gl/d8ka6mHZ4YocnNHW7",
+};
 const AR = ["4/5.4", "4/4.5", "4/5", "4/4.3", "4/5.6", "4/4.8"];
 const IDLE_MS = 5000; // PUB-05: valor inicial ajustable en el piloto
 const SPEED = 0.022; // px por ms ≈ 22 px/s
@@ -181,7 +187,7 @@ export function CartaApp({ categories, dishes, source }: { categories: PublicCat
               onClick={() => (searchOpen ? closeSearch() : (setSearchOpen(true), setTimeout(() => searchRef.current?.focus(), 0)))}>
               <svg viewBox="0 0 24 24" aria-hidden><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" strokeLinecap="round" /></svg>
             </button>
-            <Link href="/favoritos" className="icon-btn" aria-label={`Mis favoritos (${favs.length})`}>
+            <Link href="/favoritos" className={`icon-btn${favs.length ? " fav-on" : ""}`} aria-label={`Mis favoritos (${favs.length})`}>
               <HeartIcon />
               <span className={`count${favs.length ? "" : " zero"}`}>{favs.length}</span>
             </Link>
@@ -261,6 +267,19 @@ export function CartaApp({ categories, dishes, source }: { categories: PublicCat
       <Link href="/favoritos" className={`fav-cta${favs.length && !kenjiOpen ? "" : " hide"}`} tabIndex={favs.length ? 0 : -1}>
         <HeartIcon /><span>Ver favoritos ({favs.length})</span>
       </Link>
+
+      {/* Accesos externos del restaurante (solo en la carta). */}
+      <nav className={`social-dock${kenjiOpen ? " hide" : ""}`} aria-label="Jirka en Google e Instagram">
+        <a href={LINKS.resena} target="_blank" rel="noopener noreferrer" className="sd-btn sd-star" aria-label="Califícanos en Google" data-tip="Califícanos">
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" strokeLinejoin="round" /></svg>
+        </a>
+        <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="sd-btn" aria-label="Instagram de Jirka" data-tip="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="17" cy="7" r=".7" /></svg>
+        </a>
+        <a href={LINKS.mapa} target="_blank" rel="noopener noreferrer" className="sd-btn" aria-label="Ubicación en Google Maps" data-tip="Ubicación">
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z" strokeLinejoin="round" /><circle cx="12" cy="10" r="2.4" /></svg>
+        </a>
+      </nav>
     </>
   );
 }
