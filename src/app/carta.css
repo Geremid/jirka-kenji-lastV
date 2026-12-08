@@ -364,3 +364,49 @@
 .icon-btn.fav-on { background: var(--color-rojo); border-color: var(--color-rojo); color: var(--color-crema); }
 .icon-btn.fav-on svg { fill: var(--color-crema); stroke: var(--color-crema); }
 .icon-btn.fav-on .count { background: var(--color-crema); color: var(--color-rojo); }
+
+/* ── Pie de la carta (negro con azul y tierra; el rojo solo en la acción principal) ── */
+.site-foot { background: var(--color-negro); color: var(--color-crema); margin-top: 48px; border-top: 3px solid var(--color-tierra); padding: 40px var(--gr) calc(110px + var(--sb)); }
+.sf-in { max-width: 720px; margin: 0 auto; display: grid; gap: 32px; }
+.sf-brand { display: grid; gap: 12px; justify-items: start; }
+.sf-brand p { font-size: 14px; font-weight: 300; color: rgb(250 247 240 / .7); }
+.sf-h { font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--color-azul); font-weight: 500; margin-bottom: 14px; }
+.sf-col { display: grid; align-content: start; }
+.sf-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgb(250 247 240 / .1); color: inherit; text-decoration: none; font-size: 15px; }
+.sf-row svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--color-azul); stroke-width: 1.6; margin-top: 16px; }
+.sf-row > span { display: grid; gap: 2px; }
+.sf-row small { font-size: 12px; color: rgb(250 247 240 / .55); }
+.sf-h-row b { font-weight: 500; color: var(--color-azul); margin-right: 4px; }
+a.sf-row:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+.sf-btns { display: grid; gap: 10px; }
+.sf-btn { min-height: 48px; border-radius: 24px; display: grid; place-items: center; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--color-crema); border: 1px solid rgb(250 247 240 / .35); transition: background var(--t) var(--ease); }
+.sf-btn:hover { background: rgb(250 247 240 / .08); }
+.sf-btn-main { background: var(--color-rojo); border-color: var(--color-rojo); }
+.sf-btn-main:hover { background: #a91a2a; }
+.sf-legal { border-top: 1px solid rgb(250 247 240 / .12); padding-top: 20px; display: grid; gap: 8px; font-size: 12.5px; color: rgb(250 247 240 / .55); }
+.sf-autor { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sf-autor b { color: var(--color-crema); font-weight: 500; }
+.sf-autor a { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--color-crema); }
+.sf-autor a:hover { background: rgb(250 247 240 / .1); }
+.sf-autor svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+@media (min-width: 720px) {
+  .sf-in { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .sf-brand, .sf-legal { grid-column: 1 / -1; }
+}
+
+/* ── WhatsApp de Jirka en proformas y reservas ── */
+.wa-bar { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: #E9F6EE; border: 1px solid #BFE3CC; color: var(--color-tinta); text-decoration: none; }
+.wa-bar > span:last-child { display: grid; gap: 1px; }
+.wa-bar small { font-size: 12.5px; color: var(--color-gris); }
+.wa-bar b { font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+.wa-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #25D366; display: grid; place-items: center; }
+.wa-ic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; }
+.wa-ic svg path:last-child { fill: #fff; stroke: none; }
+.pf-voucher .wa-bar { margin: 4px 0 0; }
+.sf-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.sf-social a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid rgb(250 247 240 / .2); color: var(--color-crema); font-size: 13.5px; text-decoration: none; }
+.sf-social a:hover { background: rgb(250 247 240 / .08); }
+.sf-social svg { width: 17px; height: 17px; fill: none; stroke: var(--color-azul); stroke-width: 1.7; }
+.site-foot { padding-bottom: calc(40px + var(--sb)); }
+.sf-h-row { display: grid; } .sf-h-row b { margin: 0; }
+.wa-bar small b { font-size: inherit; font-weight: 700; letter-spacing: 0; color: var(--color-tinta); }

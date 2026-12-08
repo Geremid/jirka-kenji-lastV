@@ -8,6 +8,7 @@ import { KEYS, readSession, writeSession } from "@/lib/session";
 import { useUi } from "./Providers";
 import { Cover } from "./Cover";
 import { HeartButton, HeartIcon } from "./HeartButton";
+import { SiteFooter } from "./SiteFooter";
 
 import { money } from "@/lib/format";
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -28,6 +29,15 @@ export function CartaApp({ categories, dishes, source }: { categories: PublicCat
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  // Los accesos flotantes se esconden cuando aparece el pie (ya trae esos datos).
+  const [pieVisible, setPieVisible] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector(".site-foot");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPieVisible(e.isIntersecting), { rootMargin: "0px 0px -80px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [cols, setCols] = useState(2);
   const [auto, setAuto] = useState(true);
   const [reduced, setReduced] = useState(false);
@@ -263,13 +273,14 @@ export function CartaApp({ categories, dishes, source }: { categories: PublicCat
           </>
         )}
       </main>
+      <SiteFooter />
 
-      <Link href="/favoritos" className={`fav-cta${favs.length && !kenjiOpen ? "" : " hide"}`} tabIndex={favs.length ? 0 : -1}>
+      <Link href="/favoritos" className={`fav-cta${favs.length && !kenjiOpen && !pieVisible ? "" : " hide"}`} tabIndex={favs.length ? 0 : -1}>
         <HeartIcon /><span>Ver favoritos ({favs.length})</span>
       </Link>
 
       {/* Accesos externos del restaurante (solo en la carta). */}
-      <nav className={`social-dock${kenjiOpen ? " hide" : ""}`} aria-label="Jirka en Google e Instagram">
+      <nav className={`social-dock${kenjiOpen || pieVisible ? " hide" : ""}`} aria-label="Jirka en Google e Instagram">
         <a href={LINKS.resena} target="_blank" rel="noopener noreferrer" className="sd-btn sd-star" aria-label="Califícanos en Google" data-tip="Califícanos">
           <svg viewBox="0 0 24 24" aria-hidden><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" strokeLinejoin="round" /></svg>
         </a>

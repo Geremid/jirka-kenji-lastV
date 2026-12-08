@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CAMPANA, PROFORMAS, soles, vigente, type Proforma } from "@/lib/proformas";
 import { dibujarComprobante, nuevoCodigo } from "@/lib/voucher";
+import { WhatsAppJirka } from "./SiteFooter";
 
 type Paso = "form" | "comprobante";
 
@@ -27,6 +28,7 @@ export function ProformasApp() {
   return (
     <>
       <main className="pf-main">
+        <WhatsAppJirka cuando="una vez finalizada tu proforma" texto="Hola Jirka, envío mi comprobante de proforma navideña." />
         {!abierta && <p className="pf-closed">La campaña de {CAMPANA.titulo.toLowerCase()} terminó el {CAMPANA.hastaTexto}. ¡Gracias por acompañarnos!</p>}
         <ul className="pf-list">
           {PROFORMAS.map((p) => (
@@ -178,7 +180,8 @@ function Panel({ proforma, onClose }: { proforma: Proforma | null; onClose: () =
               <button type="button" className="btn btn-red pf-submit" onClick={compartir}>{icono.share}Compartir</button>
               <button type="button" className="btn btn-line" onClick={descargar}>{icono.down}Descargar imagen</button>
               {aviso && <p className="note">{aviso}</p>}
-              <p className="note">Elige WhatsApp y envíalo al número de Jirka que tienes guardado. Nuestro personal confirmará tu pedido.</p>
+              <WhatsAppJirka cuando="una vez finalizada tu proforma" texto="Hola Jirka, envío mi comprobante de proforma navideña." />
+              <p className="note">Pulsa «Compartir», elige WhatsApp y envíalo a este número. Nuestro personal confirmará tu pedido.</p>
               <button type="button" className="k-see" onClick={() => setPaso("form")}>← Editar datos</button>
             </div>
           )}
