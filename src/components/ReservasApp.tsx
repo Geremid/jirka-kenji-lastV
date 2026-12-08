@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { OCASIONES, RESERVAS, ocasionPorId, type Ocasion } from "@/lib/reservas";
 import { dibujarReserva, nuevoCodigo } from "@/lib/voucher";
+import { WhatsAppJirka } from "./SiteFooter";
 
 const ICONOS: Record<Ocasion["icono"], React.ReactNode> = {
   uno: <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" strokeLinecap="round" /></svg>,
@@ -27,6 +28,7 @@ export function ReservasApp() {
   return (
     <>
       <main className="rs-main">
+        <WhatsAppJirka cuando="una vez finalizada tu reserva" texto="Hola Jirka, envío mi comprobante de reserva." />
         <section className="rs-sec">
           <h2 className="rs-h2">¿Qué celebras?</h2>
           <ul className="rs-grid">
@@ -200,7 +202,8 @@ function Panel({ abierto, ocasionInicial, onClose }: { abierto: boolean; ocasion
               <button type="button" className="btn btn-red pf-submit" onClick={compartir}>{share}Compartir</button>
               <button type="button" className="btn btn-line" onClick={descargar}>{down}Descargar imagen</button>
               {aviso && <p className="note">{aviso}</p>}
-              <p className="note">Elige WhatsApp y envíalo al número de Jirka que tienes guardado. Tu mesa queda confirmada cuando te respondamos.</p>
+              <WhatsAppJirka cuando="una vez finalizada tu reserva" texto="Hola Jirka, envío mi comprobante de reserva." />
+              <p className="note">Pulsa «Compartir», elige WhatsApp y envíalo a este número. Tu mesa queda confirmada cuando te respondamos.</p>
               <button type="button" className="k-see" onClick={() => setPaso("form")}>← Editar datos</button>
             </div>
           )}
