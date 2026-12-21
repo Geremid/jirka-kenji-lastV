@@ -31,3 +31,8 @@ npm-debug.log*
 
 # Configuración local de herramientas
 .claude/
+
+# Cloudflare (OpenNext y Wrangler)
+.open-next/
+.wrangler/
+.dev.vars
