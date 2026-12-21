@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Prototipo HTML independiente (CommonJS).
     "prototipo/**",
+    // Salida de Cloudflare (OpenNext y Wrangler).
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 
